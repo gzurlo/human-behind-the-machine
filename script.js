@@ -416,7 +416,7 @@ if (!reducedMotion.matches &&
         {
             question: "How does AI learn?",
             answer:
-                "AI systems learn patterns from training data. Human workers can help prepare that data, evaluate outputs, and improve system behavior."
+                "AI systems learn statistical patterns from large amounts of training data. People help create, select, and label much of that data, and human feedback is used to evaluate and adjust how models behave."
         },
 
         {
@@ -428,13 +428,13 @@ if (!reducedMotion.matches &&
         {
             question: "Who trains AI?",
             answer:
-                "AI development can involve researchers, engineers, data annotators, human evaluators, and safety specialists. Their contributions help shape the behavior of AI systems."
+                "AI development can involve researchers and engineers, but also data annotators, human evaluators, and content moderators, many of them contracted workers in countries far from the companies that sell the product. Their judgments help shape how AI systems behave."
         },
 
         {
             question: "Is AI completely automated?",
             answer:
-                "Many computational processes are automated, but developing and maintaining AI can require substantial human involvement. The apparent independence of the interface can obscure this labor."
+                "Generating this response is automated: no person is typing it right now. But building, evaluating, and maintaining the system behind it depends on substantial human labor. The apparent independence of the interface can obscure that work."
         }
 
     ];
@@ -599,7 +599,9 @@ if (!reducedMotion.matches &&
             text:
                 "People select, organize, clean, and label examples that may be used to train AI.",
             question:
-                "Who decides which categories are used?"
+                "Who decides which categories are used?",
+            evidence:
+                "Documented example: surveys and platform log data show people completing small, low-paid labeling tasks on crowdwork platforms (Section 05)."
         },
 
         {
@@ -608,7 +610,9 @@ if (!reducedMotion.matches &&
             text:
                 "Researchers and engineers design systems, select training methods, and make decisions about model behavior.",
             question:
-                "Whose knowledge and priorities shape the system?"
+                "Whose knowledge and priorities shape the system?",
+            evidence:
+                "Conceptual stage: this exhibit does not include a documented case study of training work."
         },
 
         {
@@ -617,7 +621,9 @@ if (!reducedMotion.matches &&
             text:
                 "Human evaluators can compare responses, identify errors, assess harmful outputs, and provide feedback.",
             question:
-                "What working conditions support responsible evaluation?"
+                "What working conditions support responsible evaluation?",
+            evidence:
+                "Documented example: TIME reported Kenyan workers labeling harmful text so a system could learn to detect toxic content (Section 05)."
         },
 
         {
@@ -626,7 +632,9 @@ if (!reducedMotion.matches &&
             text:
                 "After deployment, teams may monitor failures, investigate problems, update systems, and respond to changing conditions.",
             question:
-                "Who is responsible when the system causes harm?"
+                "Who is responsible when the system causes harm?",
+            evidence:
+                "Documented example: content moderators such as Sakine Mohamadi Bozorg review material on platforms that are already live (Section 06)."
         }
 
     ];
@@ -843,6 +851,13 @@ if (!reducedMotion.matches &&
 
         $("stage-question").textContent = stage.question;
 
+        $("stage-evidence").textContent = stage.evidence;
+
+        $("lifecycle-slider").setAttribute(
+            "aria-valuetext",
+            `Stage ${index + 1} of 4: ${stage.title}`
+        );
+
         document.querySelectorAll("[data-stage]")
             .forEach(button => {
 
@@ -976,15 +991,22 @@ if (!reducedMotion.matches &&
     let completed = 0;
     let selected = false;
     let startTime = null;
+    let endTime = null;
     let finished = false;
+    let changes = 0;
+    const choices = [];
 
-    function updateTimer() {
+    function elapsedSeconds() {
 
-        if (startTime === null || finished) return;
+        if (startTime === null) return 0;
 
-        const seconds = Math.floor(
-            (Date.now() - startTime) / 1000
+        return Math.floor(
+            ((endTime ?? Date.now()) - startTime) / 1000
         );
+
+    }
+
+    function formatTime(seconds) {
 
         const minutes =
             String(Math.floor(seconds / 60)).padStart(2, "0");
@@ -992,14 +1014,41 @@ if (!reducedMotion.matches &&
         const remainder =
             String(seconds % 60).padStart(2, "0");
 
-        $("elapsed-time").textContent =
-            `${minutes}:${remainder}`;
+        return `${minutes}:${remainder}`;
 
     }
 
-    setInterval(updateTimer, 1000);
+    function updateTimer() {
 
-    function renderTask() {
+        if (startTime === null) return;
+
+        const seconds = elapsedSeconds();
+
+        $("elapsed-time").textContent = formatTime(seconds);
+
+        $("avg-time").textContent = completed > 0
+            ? String(Math.round(seconds / completed))
+            : "—";
+
+    }
+
+    setInterval(() => {
+        if (!finished) updateTimer();
+    }, 1000);
+
+    function setProgress() {
+
+        $("task-progress-bar").style.width =
+            `${completed / tasks.length * 100}%`;
+
+        $("task-progress").setAttribute(
+            "aria-valuenow",
+            String(completed)
+        );
+
+    }
+
+    function renderTask(moveFocus) {
 
         selected = false;
 
@@ -1015,6 +1064,8 @@ if (!reducedMotion.matches &&
         $("task-options").replaceChildren();
 
         $("task-feedback").hidden = true;
+        $("task-feedback").textContent = "";
+        $("quantified-summary").hidden = true;
 
         $("next-task").disabled = true;
 
@@ -1027,6 +1078,7 @@ if (!reducedMotion.matches &&
 
             const button = document.createElement("button");
 
+            button.type = "button";
             button.textContent = option;
             button.setAttribute("aria-pressed", "false");
 
@@ -1035,6 +1087,12 @@ if (!reducedMotion.matches &&
                 if (startTime === null) {
                     startTime = Date.now();
                 }
+
+                if (selected && choices[currentTask] !== option) {
+                    changes++;
+                }
+
+                choices[currentTask] = option;
 
                 $("task-options")
                     .querySelectorAll("button")
@@ -1061,6 +1119,9 @@ if (!reducedMotion.matches &&
 
                 $("task-feedback").hidden = false;
 
+                $("task-announcer").textContent =
+                    task.feedback[index];
+
                 $("next-task").disabled = false;
 
                 if (!selected) {
@@ -1071,8 +1132,8 @@ if (!reducedMotion.matches &&
                     $("completed-count").textContent =
                         completed;
 
-                    $("task-progress-bar").style.width =
-                        `${completed / tasks.length * 100}%`;
+                    setProgress();
+                    updateTimer();
 
                 }
 
@@ -1081,6 +1142,64 @@ if (!reducedMotion.matches &&
             $("task-options").appendChild(button);
 
         });
+
+        if (moveFocus) {
+            $("task-title").focus({ preventScroll: true });
+        }
+
+    }
+
+    function finish() {
+
+        endTime = Date.now();
+        updateTimer();
+        finished = true;
+
+        const seconds = elapsedSeconds();
+
+        $("task-type").textContent =
+            "SIMULATION COMPLETE";
+
+        $("task-title").textContent =
+            "Your work has been quantified.";
+
+        $("task-content").textContent =
+            "Your judgment has been reduced to the numbers on the dashboard. Compare what was recorded with what was not.";
+
+        $("task-options").replaceChildren();
+
+        const recorded = [
+            `${completed} tasks completed`,
+            `${formatTime(seconds)} total time`,
+            `${Math.round(seconds / completed)} seconds per task on average`,
+            `${changes} changed answer${changes === 1 ? "" : "s"}`,
+            ...choices.map((choice, i) => `Task ${i + 1}: "${choice}"`)
+        ];
+
+        $("recorded-list").replaceChildren(
+            ...recorded.map(text => {
+                const item = document.createElement("li");
+                item.textContent = text;
+                return item;
+            })
+        );
+
+        $("quantified-summary").hidden = false;
+
+        $("task-feedback").textContent =
+            "A productivity metric is a partial representation of labor. A faster time can look like better work even when slower, more careful judgment would have been more accurate.";
+
+        $("task-feedback").hidden = false;
+
+        $("task-announcer").textContent =
+            "Simulation complete. Your work has been quantified. A summary of what the dashboard recorded and did not record is now shown.";
+
+        $("next-task").disabled = true;
+
+        $("next-task").textContent =
+            "Simulation complete";
+
+        $("task-title").focus({ preventScroll: true });
 
     }
 
@@ -1091,33 +1210,11 @@ if (!reducedMotion.matches &&
         if (currentTask < tasks.length - 1) {
 
             currentTask++;
-            renderTask();
+            renderTask(true);
 
         } else {
 
-            updateTimer();
-            finished = true;
-
-            $("task-type").textContent =
-                "SIMULATION COMPLETE";
-
-            $("task-title").textContent =
-                "Your work has been quantified.";
-
-            $("task-content").textContent =
-                "The dashboard recorded how many tasks you completed and how much time elapsed. It did not record the complexity of your decisions, your uncertainty, or the effort required to interpret context.";
-
-            $("task-options").replaceChildren();
-
-            $("task-feedback").textContent =
-                "A productivity metric is a partial representation of labor. It should not be confused with a complete measure of a worker's value or well-being.";
-
-            $("task-feedback").hidden = false;
-
-            $("next-task").disabled = true;
-
-            $("next-task").textContent =
-                "Simulation complete";
+            finish();
 
         }
 
@@ -1129,18 +1226,25 @@ if (!reducedMotion.matches &&
         completed = 0;
         selected = false;
         startTime = null;
+        endTime = null;
         finished = false;
+        changes = 0;
+        choices.length = 0;
 
         $("completed-count").textContent = "0";
         $("elapsed-time").textContent = "00:00";
+        $("avg-time").textContent = "—";
 
-        $("task-progress-bar").style.width = "0%";
+        setProgress();
 
-        renderTask();
+        $("task-announcer").textContent =
+            "Simulation reset. Task 1 of 3.";
+
+        renderTask(true);
 
     });
 
-    renderTask();
+    renderTask(false);
 
 })();
 
@@ -1156,6 +1260,9 @@ if (!reducedMotion.matches &&
             currency: "USD"
         }).format(value);
 
+    const hours = value =>
+        `${value} hour${value === 1 ? "" : "s"}`;
+
     function calculate() {
 
         const wage = Number($("wage").value);
@@ -1170,16 +1277,30 @@ if (!reducedMotion.matches &&
 
         const effective = earnings / totalHours;
 
-        const reduction =
-            (1 - effective / wage) * 100;
+        const reduction = unpaid / totalHours * 100;
+
+        const unpaidMinutesPerHour = unpaid / paid * 60;
 
         $("wage-value").textContent = money(wage);
 
-        $("paid-value").textContent =
-            `${paid} hours`;
+        $("paid-value").textContent = hours(paid);
 
-        $("unpaid-value").textContent =
-            `${unpaid} hours`;
+        $("unpaid-value").textContent = hours(unpaid);
+
+        $("wage").setAttribute(
+            "aria-valuetext",
+            `${money(wage)} per hour`
+        );
+
+        $("paid-hours").setAttribute(
+            "aria-valuetext",
+            hours(paid)
+        );
+
+        $("unpaid-hours").setAttribute(
+            "aria-valuetext",
+            hours(unpaid)
+        );
 
         $("daily-earnings").textContent =
             money(earnings);
@@ -1193,8 +1314,13 @@ if (!reducedMotion.matches &&
         $("unpaid-bar").style.width =
             `${unpaid / totalHours * 100}%`;
 
-        $("wage-impact").textContent =
-            `Including unpaid work-related time reduces effective hourly compensation by ${reduction.toFixed(1)}% in this hypothetical scenario.`;
+        $("wage-impact").textContent = unpaid === 0
+            ? "With no unpaid time, effective earnings equal the advertised hourly rate."
+            : `That is ${Math.round(unpaidMinutesPerHour)} unpaid minutes for every paid hour, which lowers effective hourly earnings by ${reduction.toFixed(1)}% in this hypothetical scenario.`;
+
+        $("effective-wage").classList.remove("pulse-value");
+        void $("effective-wage").offsetWidth;
+        $("effective-wage").classList.add("pulse-value");
 
     }
 
@@ -1205,7 +1331,83 @@ if (!reducedMotion.matches &&
 
         });
 
+    $("preset-ilo").addEventListener("click", () => {
+
+        // ILO (2018): on average, 20 unpaid minutes per paid hour.
+        $("paid-hours").value = 6;
+        $("unpaid-hours").value = 2;
+        calculate();
+
+    });
+
+    $("preset-reset").addEventListener("click", () => {
+
+        $("wage").value = 5;
+        $("paid-hours").value = 8;
+        $("unpaid-hours").value = 2;
+        calculate();
+
+    });
+
     calculate();
+
+})();
+
+// =========================================
+// EVIDENCE CHARTS
+// =========================================
+
+(() => {
+
+    const charts = document.querySelectorAll(".chart");
+
+    // Scale each bar list separately so that bars are only
+    // compared with figures from the same study.
+    document.querySelectorAll(".bar-chart").forEach(chart => {
+
+        const values = [...chart.querySelectorAll("li")]
+            .map(item => Number(item.style.getPropertyValue("--value")));
+
+        const max = Math.max(...values);
+
+        chart.querySelectorAll("li").forEach(item => {
+
+            const value =
+                Number(item.style.getPropertyValue("--value"));
+
+            item.style.setProperty(
+                "--pct",
+                `${value / max * 100}%`
+            );
+
+        });
+
+    });
+
+    if (reducedMotion.matches ||
+        !("IntersectionObserver" in window)) {
+
+        charts.forEach(chart => chart.classList.add("drawn"));
+        return;
+
+    }
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("drawn");
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, { threshold: 0.25 });
+
+    charts.forEach(chart => observer.observe(chart));
 
 })();
 

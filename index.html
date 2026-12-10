@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="An interactive data story exploring the invisible human workforce behind artificial intelligence.">
+          content="An interactive data story arguing that artificial intelligence depends on an invisible human workforce, and that making this labor visible matters for accountability.">
 
     <title>The Human Behind the Machine</title>
 
@@ -17,10 +17,12 @@
 
 <body>
 
-    <div id="scroll-progress"></div>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <nav class="navbar">
-        <a href="#home" class="logo">
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <nav class="navbar" aria-label="Primary">
+        <a href="#home" class="logo" aria-label="Human slash Machine, return to top">
             HUMAN<span>/</span>MACHINE.
         </a>
 
@@ -30,21 +32,23 @@
             <a href="#labor">Labor</a>
             <a href="#economics">Economics</a>
             <a href="#research">Research</a>
+            <a href="#voices">Voices</a>
             <a href="#concepts">Concepts</a>
             <a href="#about">About</a>
+            <a href="#impact">Impact</a>
         </div>
 
         <span class="nav-status">
-            <span class="status-dot"></span>
+            <span class="status-dot" aria-hidden="true"></span>
             INTERACTIVE EXHIBIT
         </span>
     </nav>
 
-    <main>
+    <main id="main">
 
         <!-- HOMEPAGE -->
 
-        <section class="hero" id="home">
+        <section class="hero" id="home" aria-labelledby="page-title">
 
             <div class="hero-content">
 
@@ -52,7 +56,7 @@
                     001 / THE DIGITAL LABOR PROJECT
                 </p>
 
-                <h1>
+                <h1 id="page-title">
                     The Human<br>
                     Behind the<br>
                     <span class="gradient-text">Machine.</span>
@@ -63,16 +67,32 @@
                     artificial intelligence.
                 </p>
 
-                <p class="intro">
-                    Behind seemingly autonomous technology
-                    are people whose labor helps make it possible.
-                    Explore the human decisions, working conditions,
-                    and inequalities that conventional AI interfaces
-                    rarely reveal.
-                </p>
+                <div class="thesis" aria-labelledby="thesis-label">
+
+                    <p class="thesis-label" id="thesis-label">
+                        THE ARGUMENT
+                    </p>
+
+                    <p class="thesis-lead">
+                        Artificial intelligence is often presented as an
+                        autonomous technological achievement, yet its
+                        development depends on an extensive human workforce
+                        whose contributions frequently remain invisible.
+                    </p>
+
+                    <p class="thesis-body">
+                        This invisibility obscures working conditions,
+                        economic inequalities, and the human judgment that
+                        makes AI systems possible. By making this labor
+                        visible, this project challenges the perception of
+                        AI as an entirely automated technology and encourages
+                        greater accountability for the people behind it.
+                    </p>
+
+                </div>
 
                 <a href="#experience" class="primary-button">
-                    Enter the machine ↗
+                    Enter the machine ↓
                 </a>
 
                 <p class="project-credit">
@@ -85,29 +105,32 @@
 
                 <div class="panel-header">
                     <span>
-                        <span class="status-dot"></span>
+                        <span class="status-dot" aria-hidden="true"></span>
                         SYSTEM ACTIVE
                     </span>
                     <span>NEURAL ENGINE / 01</span>
                 </div>
 
                 <canvas id="neural-canvas"
-                        aria-label="Conceptual three-dimensional network illustrating human and technological interdependence">
+                        role="img"
+                        aria-label="Conceptual rotating network of connected points. When the human layer is revealed, some points turn amber to symbolize human contributions. The visualization is symbolic and does not represent measured data.">
                 </canvas>
 
-                <div class="engine-label">
+                <div class="engine-label" aria-hidden="true">
                     HUMAN INPUT — MACHINE OUTPUT
                 </div>
 
                 <div class="engine-controls">
 
                     <button class="secondary-button"
-                            id="pause-network">
+                            id="pause-network"
+                            type="button">
                         Pause rotation
                     </button>
 
                     <button class="secondary-button"
                             id="human-layer"
+                            type="button"
                             aria-pressed="false">
                         Reveal human layer
                     </button>
@@ -149,13 +172,42 @@
 
         </div>
 
+        <!-- HOW TO READ THE EXHIBIT -->
+
+        <aside class="evidence-legend" aria-labelledby="legend-title">
+
+            <p class="technical-label" id="legend-title">
+                HOW TO READ THIS EXHIBIT
+            </p>
+
+            <ul>
+                <li>
+                    <span class="evidence-tag documented">DOCUMENTED</span>
+                    Reported in a named, linked source.
+                </li>
+                <li>
+                    <span class="evidence-tag illustrative">ILLUSTRATIVE</span>
+                    Fictional examples created for learning.
+                </li>
+                <li>
+                    <span class="evidence-tag hypothetical">HYPOTHETICAL</span>
+                    Numbers you choose, not real wages.
+                </li>
+                <li>
+                    <span class="evidence-tag conceptual">CONCEPTUAL</span>
+                    Symbolic graphics, not measured data.
+                </li>
+            </ul>
+
+        </aside>
+
         <!-- INTERACTIVE CHATBOT -->
 
-        <section class="section" id="experience">
+        <section class="section" id="experience" aria-labelledby="experience-title">
 
             <p class="eyebrow">01 / THE ILLUSION</p>
 
-            <h2>More than a machine.</h2>
+            <h2 id="experience-title">More than a machine.</h2>
 
             <p class="section-intro">
                 AI interfaces make complex technological systems
@@ -168,7 +220,7 @@
                 <div class="chat-header">
 
                     <div class="machine-brand">
-                        <div class="machine-icon">M.</div>
+                        <div class="machine-icon" aria-hidden="true">M.</div>
 
                         <div>
                             <h3>MACHINE / 01</h3>
@@ -179,37 +231,41 @@
                     </div>
 
                     <span class="technical-label">
-                        <span class="status-dot"></span>
+                        <span class="status-dot" aria-hidden="true"></span>
                         ONLINE
                     </span>
 
                 </div>
 
-                <p class="technical-label">
+                <p class="technical-label" id="prompt-label">
                     SELECT A PROMPT
                 </p>
 
-                <div class="prompt-grid">
+                <div class="prompt-grid" role="group" aria-labelledby="prompt-label">
 
                     <button class="prompt-option active"
+                            type="button"
                             data-prompt="0"
                             aria-pressed="true">
                         How does AI learn? ↗
                     </button>
 
                     <button class="prompt-option"
+                            type="button"
                             data-prompt="1"
                             aria-pressed="false">
                         Can AI think independently? ↗
                     </button>
 
                     <button class="prompt-option"
+                            type="button"
                             data-prompt="2"
                             aria-pressed="false">
                         Who trains AI? ↗
                     </button>
 
                     <button class="prompt-option"
+                            type="button"
                             data-prompt="3"
                             aria-pressed="false">
                         Is AI completely automated? ↗
@@ -235,9 +291,11 @@
                         </div>
 
                         <p id="ai-response" aria-live="polite">
-                            AI systems learn patterns from training
-                            data. Human workers can help prepare
-                            that data and evaluate model behavior.
+                            AI systems learn statistical patterns from large
+                            amounts of training data. People help create,
+                            select, and label much of that data, and human
+                            feedback is used to evaluate and adjust how
+                            models behave.
                         </p>
 
                     </div>
@@ -264,6 +322,7 @@
                 </div>
 
                 <button class="primary-button full-width"
+                        type="button"
                         id="reveal-button"
                         aria-expanded="false"
                         aria-controls="workforce">
@@ -273,51 +332,67 @@
                 </button>
 
                 <p class="disclaimer">
+                    <span class="evidence-tag illustrative">ILLUSTRATIVE</span>
                     Scripted educational simulation.
                     No live AI model or personal data collection.
                 </p>
 
             </div>
 
-            <div class="card-grid" id="workforce" hidden>
+            <div id="workforce" hidden>
 
-                <article class="glass-card">
-                    <span class="card-number">01</span>
-                    <h3>Data Annotators</h3>
-                    <p>
-                        Organize and classify examples that
-                        can be used to develop AI systems.
-                    </p>
-                </article>
+                <p class="workforce-note">
+                    Revealing this labor does <strong>not</strong> mean a
+                    person types each AI reply. Generating a response is
+                    automated. The human work happens before and around
+                    it: preparing data, judging outputs, reviewing harmful
+                    material, and maintaining the system.
+                </p>
 
-                <article class="glass-card">
-                    <span class="card-number">02</span>
-                    <h3>Content Moderators</h3>
-                    <p>
-                        Review material that may include
-                        disturbing or harmful content.
-                    </p>
-                </article>
+                <div class="card-grid">
 
-                <article class="glass-card">
-                    <span class="card-number">03</span>
-                    <h3>Human Evaluators</h3>
-                    <p>
-                        Assess responses, identify errors,
-                        and provide feedback about model behavior.
-                    </p>
-                </article>
+                    <article class="glass-card">
+                        <span class="card-number">01</span>
+                        <h3>Data Annotators</h3>
+                        <p>
+                            Organize and classify examples that
+                            can be used to develop AI systems.
+                        </p>
+                        <a class="mini-link" href="#ilo-card">Documented in Section 05 →</a>
+                    </article>
 
-                <article class="glass-card">
-                    <span class="card-number">04</span>
-                    <h3>Technical Teams</h3>
-                    <p>
-                        Design, train, test, and maintain
-                        computational systems.
-                    </p>
-                </article>
+                    <article class="glass-card">
+                        <span class="card-number">02</span>
+                        <h3>Content Moderators</h3>
+                        <p>
+                            Review material that may include
+                            disturbing or harmful content.
+                        </p>
+                        <a class="mini-link" href="#time-card">Documented in Section 05 →</a>
+                    </article>
 
-                <p class="disclaimer wide">
+                    <article class="glass-card">
+                        <span class="card-number">03</span>
+                        <h3>Human Evaluators</h3>
+                        <p>
+                            Assess responses, identify errors,
+                            and provide feedback about model behavior.
+                        </p>
+                        <a class="mini-link" href="#labor">Try a simplified version →</a>
+                    </article>
+
+                    <article class="glass-card">
+                        <span class="card-number">04</span>
+                        <h3>Technical Teams</h3>
+                        <p>
+                            Design, train, test, and maintain
+                            computational systems.
+                        </p>
+                    </article>
+
+                </div>
+
+                <p class="disclaimer">
                     These roles illustrate possible contributions
                     to AI development, not a live trace of the
                     chatbot response above.
@@ -325,15 +400,28 @@
 
             </div>
 
+            <div class="insight">
+                <p class="eyebrow">WHY THIS MATTERS / FAUXTOMATION</p>
+                <p>
+                    The polished interface invites you to see a
+                    self-sufficient machine. Astra Taylor calls this
+                    effect <em>fauxtomation</em>: presenting technology
+                    as more automated than it is, so the labor behind
+                    it disappears from view. The first step toward
+                    accountability is noticing who is missing from
+                    the picture.
+                </p>
+            </div>
+
         </section>
 
         <!-- TIME-BASED AI LIFECYCLE -->
 
-        <section class="section" id="lifecycle">
+        <section class="section" id="lifecycle" aria-labelledby="lifecycle-title">
 
             <p class="eyebrow">02 / THE INFRASTRUCTURE</p>
 
-            <h2>Intelligence takes work.</h2>
+            <h2 id="lifecycle-title">Intelligence takes work.</h2>
 
             <p class="section-intro">
                 Move through a simplified AI development lifecycle
@@ -348,7 +436,8 @@
                 </div>
 
                 <canvas id="lifecycle-canvas"
-                        aria-label="Conceptual visualization of four AI development stages">
+                        role="img"
+                        aria-label="Conceptual diagram of four connected AI development stages: data, training, evaluation, and deployment. The selected stage is highlighted in amber. The stage details below describe the same information in text.">
                 </canvas>
 
                 <label for="lifecycle-slider"
@@ -361,26 +450,31 @@
                        min="0"
                        max="3"
                        step="1"
-                       value="0">
+                       value="0"
+                       aria-valuetext="Stage 1 of 4: Data Preparation">
 
-                <div class="stage-buttons">
+                <div class="stage-buttons" role="group" aria-label="Development stages">
 
                     <button data-stage="0" class="active"
+                            type="button"
                             aria-pressed="true">
                         01 / Data
                     </button>
 
                     <button data-stage="1"
+                            type="button"
                             aria-pressed="false">
                         02 / Training
                     </button>
 
                     <button data-stage="2"
+                            type="button"
                             aria-pressed="false">
                         03 / Evaluation
                     </button>
 
                     <button data-stage="3"
+                            type="button"
                             aria-pressed="false">
                         04 / Deployment
                     </button>
@@ -400,6 +494,12 @@
                         examples that may be used to train AI.
                     </p>
 
+                    <p id="stage-evidence" class="stage-evidence">
+                        Documented example: surveys and platform log data
+                        show people completing small, low-paid labeling
+                        tasks on crowdwork platforms (Section 05).
+                    </p>
+
                     <p id="stage-question" class="reflection">
                         Who decides which categories are used?
                     </p>
@@ -407,27 +507,49 @@
                 </div>
 
                 <p class="disclaimer">
-                    Simplified conceptual model. Actual AI
-                    development is iterative and varies by system.
+                    <span class="evidence-tag conceptual">CONCEPTUAL</span>
+                    Simplified model. Actual AI development is
+                    iterative and varies by system.
                 </p>
 
+            </div>
+
+            <div class="insight">
+                <p class="eyebrow">WHY THIS MATTERS / FAUXTOMATION</p>
+                <p>
+                    Human judgment appears at every stage, yet public
+                    descriptions of AI usually mention only the model.
+                    Mapping the lifecycle turns "the AI did it" into a
+                    chain of decisions made by people, each of whom
+                    works under specific conditions and could be
+                    accountable or deserving of protection.
+                </p>
             </div>
 
         </section>
 
         <!-- WORKER SIMULATOR -->
 
-        <section class="section" id="labor">
+        <section class="section" id="labor" aria-labelledby="labor-title">
 
             <p class="eyebrow">03 / THE HUMAN EXPERIENCE</p>
 
-            <h2>Become the worker.</h2>
+            <h2 id="labor-title">Become the worker.</h2>
 
             <p class="section-intro">
-                Experience three simplified tasks involving
+                Complete three simplified tasks involving
                 classification, evaluation, and human judgment.
-                Consider what a productivity dashboard might
-                fail to capture.
+                Then compare what the productivity dashboard
+                records with what it leaves out.
+            </p>
+
+            <p class="sim-banner">
+                <span class="evidence-tag illustrative">ILLUSTRATIVE</span>
+                These are fictional, deliberately non-disturbing examples.
+                They are not actual working conditions. Real annotation
+                work can involve far higher volumes, strict targets, and
+                harmful material that this simulation intentionally
+                leaves out.
             </p>
 
             <div class="labor-layout">
@@ -439,7 +561,13 @@
                         <span id="task-counter">01 / 03</span>
                     </div>
 
-                    <div class="task-progress">
+                    <div class="task-progress"
+                         role="progressbar"
+                         aria-label="Simulation progress"
+                         aria-valuemin="0"
+                         aria-valuemax="3"
+                         aria-valuenow="0"
+                         id="task-progress">
                         <div id="task-progress-bar"></div>
                     </div>
 
@@ -447,7 +575,7 @@
                         SENTIMENT CLASSIFICATION
                     </p>
 
-                    <h3 id="task-title">
+                    <h3 id="task-title" tabindex="-1">
                         Classify this message.
                     </h3>
 
@@ -457,16 +585,40 @@
                     </div>
 
                     <div id="task-options"
-                         class="task-options">
+                         class="task-options"
+                         role="group"
+                         aria-labelledby="task-title">
                     </div>
 
                     <div id="task-feedback"
                          class="feedback"
-                         aria-live="polite"
                          hidden>
                     </div>
 
+                    <p id="task-announcer" class="sr-only" aria-live="polite"></p>
+
+                    <div id="quantified-summary" class="quantified-summary" hidden>
+
+                        <div>
+                            <p class="technical-label">THE DASHBOARD RECORDED</p>
+                            <ul id="recorded-list"></ul>
+                        </div>
+
+                        <div>
+                            <p class="technical-label amber-text">IT DID NOT RECORD</p>
+                            <ul>
+                                <li>Why you chose each label</li>
+                                <li>How uncertain you felt</li>
+                                <li>Whether the categories fit the message</li>
+                                <li>The context you wished you had</li>
+                                <li>Your energy, stress, or fatigue</li>
+                            </ul>
+                        </div>
+
+                    </div>
+
                     <button id="next-task"
+                            type="button"
                             class="primary-button full-width"
                             disabled>
                         Next task →
@@ -474,9 +626,9 @@
 
                 </div>
 
-                <aside class="panel dashboard">
+                <aside class="panel dashboard" aria-labelledby="dashboard-title">
 
-                    <p class="technical-label">
+                    <p class="technical-label" id="dashboard-title">
                         PRODUCTIVITY DASHBOARD
                     </p>
 
@@ -488,6 +640,11 @@
                     <div class="dashboard-stat">
                         <span>Elapsed time</span>
                         <strong id="elapsed-time">00:00</strong>
+                    </div>
+
+                    <div class="dashboard-stat">
+                        <span>Average seconds per task</span>
+                        <strong id="avg-time">—</strong>
                     </div>
 
                     <div class="dashboard-stat">
@@ -506,6 +663,7 @@
                     </p>
 
                     <button id="reset-tasks"
+                            type="button"
                             class="secondary-button full-width">
                         Reset simulation
                     </button>
@@ -514,9 +672,50 @@
 
             </div>
 
+            <details class="methodology pace-panel">
+
+                <summary>Documented context: how fast was real work expected to be?</summary>
+
+                <p>
+                    <span class="evidence-tag documented">DOCUMENTED</span>
+                    In TIME's 2023 investigation, three Sama employees
+                    said they were expected to read and label between
+                    150 and 250 text passages per nine-hour shift.
+                    Sama disputed this, saying workers were asked to
+                    label 70 passages per shift.
+                </p>
+
+                <div class="pace-grid">
+                    <div>
+                        <span>250 passages / 9 h</span>
+                        <strong>≈ 2.2 min</strong>
+                        <small>per passage (workers' upper figure)</small>
+                    </div>
+                    <div>
+                        <span>150 passages / 9 h</span>
+                        <strong>≈ 3.6 min</strong>
+                        <small>per passage (workers' lower figure)</small>
+                    </div>
+                    <div>
+                        <span>70 passages / 9 h</span>
+                        <strong>≈ 7.7 min</strong>
+                        <small>per passage (Sama's figure)</small>
+                    </div>
+                </div>
+
+                <p>
+                    Calculation: 540 minutes ÷ passages per shift,
+                    ignoring breaks. TIME reported that passages ranged
+                    from about 100 to over 1,000 words. These figures
+                    describe one contract in Kenya in 2021–2022, not
+                    the AI industry as a whole.
+                </p>
+
+            </details>
+
             <div class="quote-panel">
 
-                <p class="eyebrow">REFLECTION / 01</p>
+                <p class="eyebrow">WHY THIS MATTERS / THE QUANTIFIED WORKER</p>
 
                 <h3>
                     What happens when the system measures
@@ -524,10 +723,15 @@
                 </h3>
 
                 <p>
-                    Task counts and completion times can provide
-                    useful information, but they do not necessarily
-                    capture uncertainty, emotional effort,
-                    working conditions, or the quality of judgment.
+                    Task counts and completion times are useful to
+                    managers, but they flatten judgment into speed.
+                    Ifeoma Ajunwa's work on the quantified worker
+                    helps explain why: once labor is reduced to
+                    measurable indicators, what cannot be counted,
+                    such as uncertainty, expertise, and emotional
+                    effort, becomes easy to ignore and hard to pay for.
+                    That invisibility is part of what this project
+                    argues against.
                 </p>
 
             </div>
@@ -536,30 +740,34 @@
 
         <!-- LABOR ECONOMICS -->
 
-        <section class="section" id="economics">
+        <section class="section" id="economics" aria-labelledby="economics-title">
 
             <p class="eyebrow">04 / THE ECONOMICS</p>
 
-            <h2>The cost of invisible work.</h2>
+            <h2 id="economics-title">The cost of invisible work.</h2>
 
             <p class="section-intro">
-                Explore how unpaid work-related time can change
-                the effective compensation of a worker.
-                This calculator uses hypothetical scenarios,
-                not actual industry wage estimates.
+                Explore how unpaid work-related time changes a
+                worker's effective hourly earnings. The sliders are
+                hypothetical; the documented reference points below
+                them come from published research.
             </p>
 
             <div class="panel calculator-layout">
 
                 <div class="calculator-controls">
 
+                    <p class="disclaimer calc-tag">
+                        <span class="evidence-tag hypothetical">HYPOTHETICAL INPUTS</span>
+                    </p>
+
                     <div class="slider-group">
 
                         <div class="slider-heading">
                             <label for="wage">
-                                Hourly compensation
+                                Hourly compensation (paid time)
                             </label>
-                            <output id="wage-value">$5.00</output>
+                            <output id="wage-value" for="wage">$5.00</output>
                         </div>
 
                         <input id="wage" type="range"
@@ -574,7 +782,7 @@
                             <label for="paid-hours">
                                 Paid working hours
                             </label>
-                            <output id="paid-value">8 hours</output>
+                            <output id="paid-value" for="paid-hours">8 hours</output>
                         </div>
 
                         <input id="paid-hours" type="range"
@@ -589,7 +797,7 @@
                             <label for="unpaid-hours">
                                 Unpaid work-related hours
                             </label>
-                            <output id="unpaid-value">2 hours</output>
+                            <output id="unpaid-value" for="unpaid-hours">2 hours</output>
                         </div>
 
                         <input id="unpaid-hours" type="range"
@@ -598,10 +806,25 @@
 
                     </div>
 
+                    <div class="preset-row">
+                        <button type="button"
+                                class="secondary-button"
+                                id="preset-ilo">
+                            Use ILO unpaid-time ratio
+                        </button>
+                        <button type="button"
+                                class="secondary-button"
+                                id="preset-reset">
+                            Reset
+                        </button>
+                    </div>
+
                     <p class="disclaimer">
-                        Hypothetical USD values.
-                        Unpaid time may include waiting for tasks
-                        or completing unpaid preparation.
+                        The ILO preset sets 6 paid hours and 2 unpaid hours,
+                        matching the survey's reported average of 20 unpaid
+                        minutes per paid hour. It leaves your hypothetical
+                        wage unchanged. Unpaid time can include searching
+                        for tasks, unpaid qualification tests, and rejected work.
                     </p>
 
                 </div>
@@ -622,18 +845,40 @@
                         </strong>
                     </div>
 
-                    <div class="time-bar">
+                    <div class="time-bar" aria-hidden="true">
                         <div id="paid-bar"></div>
                         <div id="unpaid-bar"></div>
                     </div>
 
-                    <div class="bar-legend">
+                    <div class="bar-legend" aria-hidden="true">
                         <span>● Paid time</span>
                         <span class="amber-text">● Unpaid time</span>
                     </div>
 
                     <p id="wage-impact"></p>
 
+                </div>
+
+            </div>
+
+            <div class="reference-strip" aria-label="Documented reference points">
+
+                <div>
+                    <span class="evidence-tag documented">DOCUMENTED</span>
+                    <p class="technical-label">ILO SURVEY / FIVE MICROTASK PLATFORMS / 2017</p>
+                    <p class="reference-figure">
+                        $4.43 <span aria-hidden="true">→</span><span class="sr-only">falls to</span> <span class="amber-text">$3.31</span>
+                    </p>
+                    <p>Average hourly earnings: paid work only, then including unpaid time.</p>
+                </div>
+
+                <div>
+                    <span class="evidence-tag documented">DOCUMENTED</span>
+                    <p class="technical-label">HARA ET AL. / AMAZON MECHANICAL TURK / 2014–2017</p>
+                    <p class="reference-figure">
+                        $3.18 <span aria-hidden="true">→</span><span class="sr-only">falls to</span> <span class="amber-text">$1.77</span>
+                    </p>
+                    <p>Median hourly wage: ignoring unpaid work, then including it.</p>
                 </div>
 
             </div>
@@ -648,40 +893,65 @@
 
                 <p>
                     Effective hourly earnings = daily earnings ÷
-                    total paid and unpaid work-related hours.
+                    (paid hours + unpaid work-related hours).
+                </p>
+
+                <p>
+                    Reduction = unpaid hours ÷ total hours. The hourly
+                    rate does not change the percentage; only the
+                    share of unpaid time does.
                 </p>
 
                 <p>
                     This model excludes taxes, living costs,
                     benefits, exchange rates, and differences
-                    between employment arrangements.
+                    between employment arrangements. The two documented
+                    studies used different platforms, years, and
+                    methods, so compare each study's two numbers with
+                    each other, not with the other study.
                 </p>
 
             </details>
+
+            <div class="insight">
+                <p class="eyebrow">WHY THIS MATTERS</p>
+                <p>
+                    An advertised rate can look fair while the real
+                    rate is much lower, because the time that does not
+                    count as "work" is invisible in the price. When
+                    labor is hidden, so is its cost, and the people
+                    absorbing that cost are rarely the people who
+                    benefit from the finished AI product.
+                </p>
+            </div>
 
         </section>
 
         <!-- RESEARCH AND EVIDENCE -->
 
-        <section class="section" id="research">
+        <section class="section" id="research" aria-labelledby="research-title">
 
             <p class="eyebrow">05 / THE EVIDENCE</p>
 
-            <h2>Beyond the interface.</h2>
+            <h2 id="research-title">Beyond the interface.</h2>
 
             <p class="section-intro">
-                AI labor is not only a technological issue.
-                It also raises questions about compensation,
-                psychological well-being, and institutional power.
+                Three empirical sources, each using a different method,
+                plus one book that frames the problem. Open each card's
+                methodology panel to see how the evidence was gathered
+                and where it stops.
             </p>
 
             <div class="research-grid">
 
-                <article class="glass-card">
+                <!-- TIME / SAMA -->
 
-                    <span class="technical-label">
-                        CASE STUDY / KENYA / 2023
-                    </span>
+                <article class="glass-card research-card" id="time-card">
+
+                    <div class="card-tags">
+                        <span class="evidence-tag documented">DOCUMENTED</span>
+                        <span class="technical-label">INVESTIGATIVE JOURNALISM / KENYA / 2023</span>
+                    </div>
 
                     <h3>The workers behind AI safety</h3>
 
@@ -690,119 +960,313 @@
                     </strong>
 
                     <p class="research-unit">
-                        Reported approximate hourly take-home pay
+                        Reported hourly take-home pay, depending on seniority and performance
                     </p>
 
                     <p>
-                        A 2023 TIME investigation reported that
-                        Kenyan workers employed through Sama
-                        labeled disturbing material as part of
-                        work supporting OpenAI's safety efforts.
+                        Billy Perrigo reported that Kenyan workers employed
+                        by the outsourcing firm Sama labeled harmful text so
+                        that OpenAI could build systems to detect toxic
+                        content. According to documents TIME reviewed,
+                        OpenAI paid Sama an hourly rate of $12.50 per worker.
                     </p>
 
-                    <p>
-                        The investigation raises questions about
-                        who bears the costs of making AI products
-                        safer for their users.
-                    </p>
+                    <div class="dispute">
+                        <p class="technical-label amber-text">SAMA'S RESPONSE</p>
+                        <p>
+                            Sama said workers could earn between $1.46 and
+                            $3.74 per hour after taxes, that the $12.50 rate
+                            covered all costs such as infrastructure, salary,
+                            and benefits, and that workers were asked to label
+                            70 passages per shift rather than up to 250. Sama
+                            also said employees had access to individual and
+                            group sessions with licensed therapists; the four
+                            workers TIME interviewed said sessions were
+                            unhelpful and rare.
+                        </p>
+                    </div>
 
-                    <p class="disclaimer">
-                        A specific reported employment arrangement,
-                        not a global average or current industry wage.
-                    </p>
+                    <details class="methodology">
+                        <summary>Methodology &amp; limitations</summary>
+                        <p>
+                            <strong>Method:</strong> TIME reviewed hundreds of
+                            pages of internal Sama and OpenAI documents,
+                            including payslips, and interviewed four Sama
+                            employees who spoke anonymously.
+                        </p>
+                        <p>
+                            <strong>Scope:</strong> one outsourcing contract
+                            involving about three dozen workers in Nairobi,
+                            which Sama ended in February 2022, eight months
+                            early. OpenAI said Sama was responsible for pay
+                            and mental-health provisions.
+                        </p>
+                        <p>
+                            <strong>Limitations:</strong> a small number of
+                            interviews; key figures are disputed by the
+                            company; it describes one arrangement in one
+                            country at one time, not a global average or a
+                            current industry wage.
+                        </p>
+                    </details>
 
                     <a class="source-link"
                        href="https://time.com/6247678/openai-chatgpt-kenya-workers/"
                        target="_blank"
                        rel="noopener noreferrer">
-                        Read the original investigation ↗
+                        Read the original investigation ↗<span class="sr-only"> (opens in a new tab)</span>
                     </a>
 
                 </article>
 
-                <article class="glass-card">
+                <!-- ILO -->
 
-                    <span class="technical-label">
-                        COURSE READING / OCTOBER 22
-                    </span>
+                <article class="glass-card research-card" id="ilo-card">
 
-                    <h3>The automation narrative</h3>
+                    <div class="card-tags">
+                        <span class="evidence-tag documented">DOCUMENTED</span>
+                        <span class="technical-label">INTERNATIONAL SURVEY / 75 COUNTRIES / 2018</span>
+                    </div>
 
-                    <p>
-                        Astra Taylor's concept of fauxtomation
-                        challenges the idea that technological
-                        automation necessarily eliminates labor.
-                        Instead, labor can become less visible
-                        or be reorganized.
+                    <h3>Twenty unpaid minutes per hour</h3>
+
+                    <strong class="research-number">
+                        $2.16
+                    </strong>
+
+                    <p class="research-unit">
+                        Median hourly earnings, paid and unpaid time combined (2017)
                     </p>
 
                     <p>
-                        The polished chatbot at the beginning
-                        of this website illustrates how an interface
-                        can hide the human processes supporting it.
+                        The International Labour Organization surveyed
+                        microtask workers on five globally operating
+                        platforms. On average, workers spent 20 minutes on
+                        unpaid activities, such as searching for tasks and
+                        taking unpaid qualification tests, for every hour
+                        of paid work.
                     </p>
+
+                    <p>
+                        Nearly two-thirds of the American workers surveyed
+                        on Amazon Mechanical Turk earned less than the US
+                        federal minimum wage of $7.25 per hour.
+                    </p>
+
+                    <details class="methodology">
+                        <summary>Methodology &amp; limitations</summary>
+                        <p>
+                            <strong>Method:</strong> surveys in 2015 and 2017
+                            covering 3,500 workers in 75 countries on Amazon
+                            Mechanical Turk, CrowdFlower, Clickworker,
+                            Microworkers, and Prolific, plus follow-up
+                            interviews.
+                        </p>
+                        <p>
+                            <strong>Limitations:</strong> the report notes
+                            there is no database that allows a random,
+                            representative sample of crowdworkers. Workers
+                            self-selected into the survey. Microtask
+                            platforms are only one part of AI data work, and
+                            the data predate today's generative-AI boom.
+                        </p>
+                    </details>
 
                     <a class="source-link"
-                       href="https://logicmag.io/failure/the-automation-charade/"
+                       href="https://www.ilo.org/publications/digital-labour-platforms-and-future-work-towards-decent-work-online-world"
                        target="_blank"
                        rel="noopener noreferrer">
-                        The Automation Charade ↗
+                        Read the ILO report ↗<span class="sr-only"> (opens in a new tab)</span>
                     </a>
 
                 </article>
 
-                <article class="glass-card">
+                <!-- HARA ET AL -->
 
-                    <span class="technical-label">
-                        COURSE READING / OCTOBER 20
-                    </span>
+                <article class="glass-card research-card" id="hara-card">
 
-                    <h3>When workers become data</h3>
+                    <div class="card-tags">
+                        <span class="evidence-tag documented">DOCUMENTED</span>
+                        <span class="technical-label">PEER-REVIEWED / LOG DATA / CHI 2018</span>
+                    </div>
 
-                    <p>
-                        Ifeoma Ajunwa examines the quantification
-                        of workers, including the use of wearable
-                        technologies to monitor employees.
+                    <h3>3.8 million tasks, measured</h3>
+
+                    <strong class="research-number">
+                        4%
+                    </strong>
+
+                    <p class="research-unit">
+                        Share of workers who earned more than $7.25 per hour
                     </p>
 
                     <p>
-                        This framework helps us question the
-                        productivity dashboard in the worker
-                        simulation and the experiences it excludes.
+                        Rather than asking workers, Hara and colleagues
+                        measured their activity. Across 2,676 Amazon
+                        Mechanical Turk workers, the median hourly wage
+                        was about $2. Ignoring unpaid work, such as
+                        searching for tasks and work that was rejected
+                        or not submitted, would raise the median to $3.18.
+                    </p>
+
+                    <details class="methodology">
+                        <summary>Methodology &amp; limitations</summary>
+                        <p>
+                            <strong>Method:</strong> task-level records from
+                            an opt-in browser plugin used by workers between
+                            September 2014 and January 2017.
+                        </p>
+                        <p>
+                            <strong>Limitations:</strong> the authors note
+                            the sample may be biased, since experienced
+                            workers may not have used the plugin, and that
+                            recorded work intervals may not equal active
+                            working time. The study covers one platform,
+                            and many tasks were not AI-related.
+                        </p>
+                    </details>
+
+                    <a class="source-link"
+                       href="https://arxiv.org/abs/1712.05796"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Read the paper ↗<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+
+                </article>
+
+                <!-- GRAY & SURI -->
+
+                <article class="glass-card research-card">
+
+                    <div class="card-tags">
+                        <span class="evidence-tag conceptual">FRAMING</span>
+                        <span class="technical-label">BOOK / 2019</span>
+                    </div>
+
+                    <h3>Naming "ghost work"</h3>
+
+                    <p>
+                        Anthropologist Mary L. Gray and computer scientist
+                        Siddharth Suri use the term <em>ghost work</em> for
+                        on-demand, task-based human labor that keeps apps
+                        and AI systems running but is hidden from the
+                        people who use them.
+                    </p>
+
+                    <p>
+                        This project uses the term as a lens, not as a
+                        source of statistics.
                     </p>
 
                     <p class="disclaimer">
-                        Applying Ajunwa's framework to AI annotation
-                        is an analytical extension of the assigned
-                        reading, not a claim that the chapter
-                        documents this specific industry.
+                        Gray, M. L., &amp; Suri, S. (2019). <em>Ghost Work:
+                        How to Stop Silicon Valley from Building a New
+                        Global Underclass.</em> Houghton Mifflin Harcourt.
                     </p>
 
                 </article>
 
-                <article class="glass-card">
+            </div>
 
-                    <span class="technical-label">
-                        COURSE READING / NOVEMBER 17
-                    </span>
+            <!-- COMPARATIVE VISUALIZATIONS -->
 
-                    <h3>Questioning AI hype</h3>
+            <div class="chart-grid">
 
-                    <p>
-                        Emily M. Bender and Alex Hanna challenge
-                        the marketing narratives surrounding AI
-                        and the tendency to treat very different
-                        technologies as a single form of intelligence.
+                <figure class="panel chart" aria-labelledby="region-chart-title">
+
+                    <figcaption>
+                        <p class="technical-label">ILO 2018 / SAME SURVEY, SAME MEASURE</p>
+                        <h3 id="region-chart-title">Where you live changes what you earn</h3>
+                        <p>
+                            Average hourly earnings of microtask workers,
+                            paid and unpaid time combined, 2017 (US$).
+                        </p>
+                    </figcaption>
+
+                    <ul class="bar-chart">
+                        <li style="--value: 4.70">
+                            <span class="bar-label">Northern America</span>
+                            <span class="bar-track"><span class="bar-fill"></span></span>
+                            <span class="bar-value">$4.70</span>
+                        </li>
+                        <li style="--value: 3.00">
+                            <span class="bar-label">Europe &amp; Central Asia</span>
+                            <span class="bar-track"><span class="bar-fill"></span></span>
+                            <span class="bar-value">$3.00</span>
+                        </li>
+                        <li style="--value: 2.22">
+                            <span class="bar-label">Asia &amp; the Pacific</span>
+                            <span class="bar-track"><span class="bar-fill"></span></span>
+                            <span class="bar-value">$2.22</span>
+                        </li>
+                        <li style="--value: 1.33" class="bar-alert">
+                            <span class="bar-label">Africa</span>
+                            <span class="bar-track"><span class="bar-fill"></span></span>
+                            <span class="bar-value">$1.33</span>
+                        </li>
+                    </ul>
+
+                    <p class="disclaimer">
+                        Source: Berg et al., ILO (2018), executive summary.
+                        Latin America and the Caribbean is omitted because
+                        the summary does not report its figure. Earnings are
+                        not adjusted for local living costs.
                     </p>
 
-                    <p>
-                        Their critique encourages visitors to
-                        question what is being promised when a
-                        technological system appears to act
-                        independently.
+                </figure>
+
+                <figure class="panel chart" aria-labelledby="unpaid-chart-title">
+
+                    <figcaption>
+                        <p class="technical-label">WITHIN-STUDY COMPARISON</p>
+                        <h3 id="unpaid-chart-title">What unpaid time does to pay</h3>
+                        <p>
+                            Each pair comes from one study. Compare the two
+                            bars in a pair, not across studies.
+                        </p>
+                    </figcaption>
+
+                    <div class="pair">
+                        <p class="pair-title">ILO survey, 2017 (average)</p>
+                        <ul class="bar-chart">
+                            <li style="--value: 4.43">
+                                <span class="bar-label">Paid time only</span>
+                                <span class="bar-track"><span class="bar-fill"></span></span>
+                                <span class="bar-value">$4.43</span>
+                            </li>
+                            <li style="--value: 3.31" class="bar-alert">
+                                <span class="bar-label">Including unpaid</span>
+                                <span class="bar-track"><span class="bar-fill"></span></span>
+                                <span class="bar-value">$3.31</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pair">
+                        <p class="pair-title">Hara et al., 2014–2017 (median)</p>
+                        <ul class="bar-chart">
+                            <li style="--value: 3.18">
+                                <span class="bar-label">Ignoring unpaid</span>
+                                <span class="bar-track"><span class="bar-fill"></span></span>
+                                <span class="bar-value">$3.18</span>
+                            </li>
+                            <li style="--value: 1.77" class="bar-alert">
+                                <span class="bar-label">Including unpaid</span>
+                                <span class="bar-track"><span class="bar-fill"></span></span>
+                                <span class="bar-value">$1.77</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <p class="disclaimer">
+                        Both studies found that unpaid time substantially
+                        lowers real earnings. Their dollar values are not
+                        comparable because they measured different
+                        platforms, periods, and statistics (mean vs. median).
                     </p>
 
-                </article>
+                </figure>
 
             </div>
 
@@ -810,143 +1274,483 @@
 
                 <p class="eyebrow">EVIDENCE LIMITATIONS</p>
 
-                <h3>One case is not the entire industry.</h3>
+                <h3>No single source describes the whole industry.</h3>
 
                 <p>
-                    The reported Kenyan case provides a specific
-                    example of AI-related labor conditions.
-                    It does not establish that every AI worker
-                    experiences the same compensation, psychological
-                    risks, or employment arrangements.
-                    Workers' experiences differ across companies,
-                    countries, contracts, and tasks.
+                    The TIME investigation documents one contract in Kenya.
+                    The ILO survey and the Mechanical Turk study describe
+                    crowdwork platforms from 2014 to 2017. None of them
+                    establishes what every AI worker earns or experiences
+                    today. Conditions differ across companies, contractors,
+                    countries, contracts, and tasks, and the generative-AI
+                    supply chain has changed since these data were collected.
+                    Together, the sources show a consistent pattern of
+                    low, partly invisible pay, which is the claim this
+                    project makes, not a universal wage.
                 </p>
 
             </div>
 
         </section>
 
+        <!-- WORKER VOICES -->
+
+        <section class="section" id="voices" aria-labelledby="voices-title">
+
+            <p class="eyebrow">06 / IN THEIR WORDS</p>
+
+            <h2 id="voices-title">The Voices Behind the Machine.</h2>
+
+            <p class="section-intro">
+                Data workers are not only subjects of research. Many are
+                researchers, organizers, and experts on their own work.
+                Every quotation below is taken from a published source and
+                linked. Names appear only where the workers published
+                under their own names.
+            </p>
+
+            <div class="voices-grid">
+
+                <article class="voice-card">
+
+                    <p class="voice-meta">
+                        <span class="evidence-tag documented">DOCUMENTED</span>
+                        ANONYMOUS / TEXT LABELER / NAIROBI, KENYA
+                    </p>
+
+                    <blockquote>
+                        <p>“We replied that for us, it was a way to provide for our families.”</p>
+                    </blockquote>
+
+                    <p class="voice-source">
+                        Sama employee, quoted in Perrigo, <cite>TIME</cite> (2023)
+                    </p>
+
+                    <details>
+                        <summary>What this reveals</summary>
+                        <p>
+                            When Sama told workers it was ending the project
+                            to avoid exposing them to harmful content, this
+                            worker described weighing that harm against
+                            supporting a family. Workers make reasoned
+                            choices under constrained options. Decisions
+                            made <em>about</em> them, without them, can cost
+                            them income even when presented as protection.
+                        </p>
+                        <p class="disclaimer">
+                            Context: TIME withheld the worker's name, and the
+                            quotation comes through a journalist's reporting.
+                            It reflects one person's account.
+                        </p>
+                    </details>
+
+                    <a class="source-link"
+                       href="https://time.com/6247678/openai-chatgpt-kenya-workers/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Source ↗<span class="sr-only"> TIME investigation (opens in a new tab)</span>
+                    </a>
+
+                </article>
+
+                <article class="voice-card">
+
+                    <p class="voice-meta">
+                        <span class="evidence-tag documented">DOCUMENTED</span>
+                        ROUKAYA AL-HAMMADA / ANNOTATION TEAM LEAD / LEBANON
+                    </p>
+
+                    <blockquote>
+                        <p>“If I Had Another Job, I Would Not Accept Data Annotation Tasks”</p>
+                    </blockquote>
+
+                    <p class="voice-source">
+                        Title of her report for the Data Workers' Inquiry (2024)
+                    </p>
+
+                    <details>
+                        <summary>What this reveals</summary>
+                        <p>
+                            Al-Hammada, a Syrian refugee in Lebanon, leads a
+                            data annotation team at the social enterprise
+                            Humans in the Loop. She writes: “As a co-researcher
+                            in the Data Worker’s Inquiry, I conducted a series
+                            of interviews with my data labeling team.” Her
+                            report shows a worker producing knowledge about
+                            her own workplace, and how limited alternatives
+                            shape who does this work.
+                        </p>
+                        <p class="disclaimer">
+                            Context: one team at one organization. The
+                            project worked with data workers who were already
+                            organized, so these perspectives may differ from
+                            those of unorganized workers.
+                        </p>
+                    </details>
+
+                    <a class="source-link"
+                       href="https://data-workers.org/roukaya/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Source ↗<span class="sr-only"> Data Workers' Inquiry report by Roukaya al-Hammada (opens in a new tab)</span>
+                    </a>
+
+                </article>
+
+                <article class="voice-card">
+
+                    <p class="voice-meta">
+                        <span class="evidence-tag documented">DOCUMENTED</span>
+                        MOPHAT OKINYI / FORMER DATA WORKER &amp; ORGANIZER / KENYA
+                    </p>
+
+                    <blockquote>
+                        <p>“These workers aren’t giving up without a fight.”</p>
+                    </blockquote>
+
+                    <p class="voice-source">
+                        From “Impact of Remotasks’ Closure on Kenyan Workers,”
+                        Data Workers' Inquiry (2024)
+                    </p>
+
+                    <details>
+                        <summary>What this reveals</summary>
+                        <p>
+                            Okinyi previously worked as a content moderator
+                            and data labeler at Sama and founded Techworker
+                            Community Africa. His report, based on interviews
+                            with affected workers, documents what happened
+                            when the platform Remotasks closed its Kenyan
+                            operations in 2024. It presents workers as
+                            organizers making demands, not only as people
+                            harmed by platforms.
+                        </p>
+                        <p class="disclaimer">
+                            Context: written by an organizer advocating for
+                            the workers he interviewed. Its perspective is
+                            explicit, which is a strength for understanding
+                            worker demands and a reason to read it alongside
+                            other sources.
+                        </p>
+                    </details>
+
+                    <a class="source-link"
+                       href="https://data-workers.org/mophat/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Source ↗<span class="sr-only"> Data Workers' Inquiry report by Mophat Okinyi (opens in a new tab)</span>
+                    </a>
+
+                </article>
+
+                <article class="voice-card">
+
+                    <p class="voice-meta">
+                        <span class="evidence-tag documented">DOCUMENTED</span>
+                        SAKINE MOHAMADI BOZORG / CONTENT MODERATOR / BERLIN, GERMANY
+                    </p>
+
+                    <blockquote>
+                        <p>“I argue that NDAs violate human freedom and threaten the very essence of humanity.”</p>
+                    </blockquote>
+
+                    <p class="voice-source">
+                        From her essay for the Data Workers' Inquiry (2024)
+                    </p>
+
+                    <details>
+                        <summary>What this reveals</summary>
+                        <p>
+                            Mohamadi Bozorg, a content moderator in Berlin
+                            since 2019 and an independent researcher, argues
+                            that non-disclosure agreements silence workers.
+                            Invisibility is not only a side effect; contracts
+                            can actively prevent workers from describing
+                            their own labor. Her essay also shows this work
+                            is not confined to the Global South.
+                        </p>
+                        <p class="disclaimer">
+                            Context: a first-person essay rather than a
+                            survey. The outsourcing companies are not named.
+                        </p>
+                    </details>
+
+                    <a class="source-link"
+                       href="https://data-workers.org/sakine/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Source ↗<span class="sr-only"> Data Workers' Inquiry essay by Sakine Mohamadi Bozorg (opens in a new tab)</span>
+                    </a>
+
+                </article>
+
+            </div>
+
+            <details class="methodology">
+                <summary>About the Data Workers' Inquiry</summary>
+                <p>
+                    The Data Workers' Inquiry is a participatory research
+                    project from the Distributed AI Research Institute
+                    (DAIR) and the Weizenbaum Institute. Data workers act as
+                    “community researchers,” develop their own research
+                    questions, and are paid for their research time. The
+                    project selected workers who were already organized in
+                    unions, councils, or advocacy groups.
+                </p>
+                <a class="source-link"
+                   href="https://data-workers.org/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Visit the project ↗<span class="sr-only"> (opens in a new tab)</span>
+                </a>
+            </details>
+
+            <div class="insight">
+                <p class="eyebrow">WHY THIS MATTERS</p>
+                <p>
+                    Making labor visible should not mean turning workers
+                    into images of suffering. These voices show expertise,
+                    research, organizing, and clear demands. Accountability
+                    starts with listening to the people who already know
+                    how these systems are built.
+                </p>
+            </div>
+
+        </section>
+
         <!-- COURSE CONCEPTS -->
 
-        <section class="section" id="concepts">
+        <section class="section" id="concepts" aria-labelledby="concepts-title">
 
-            <p class="eyebrow">06 / DATA IN SOCIETY</p>
+            <p class="eyebrow">07 / DATA IN SOCIETY</p>
 
-            <h2>Understanding the machine.</h2>
+            <h2 id="concepts-title">Understanding the machine.</h2>
 
-            <div class="card-grid">
+            <p class="section-intro">
+                Two primary course concepts anchor the argument. Three
+                supporting concepts sharpen it. Each card names the
+                reading, defines the idea, applies it to AI labor, and
+                points to the part of this exhibit where you can see it.
+            </p>
 
-                <article class="glass-card concept-card">
+            <div class="concept-grid">
 
-                    <span class="card-number">01</span>
+                <article class="glass-card concept-card primary-concept">
+
+                    <div class="card-tags">
+                        <span class="card-number">01</span>
+                        <span class="evidence-tag documented">PRIMARY</span>
+                    </div>
 
                     <h3>Fauxtomation</h3>
 
                     <p class="author">
-                        Astra Taylor — The Automation Charade
+                        Astra Taylor — “The Automation Charade” · Oct. 22
                     </p>
 
                     <p>
-                        Fauxtomation describes how systems
-                        presented as automated can conceal
-                        the human labor that supports them.
+                        <strong>Definition.</strong> Fauxtomation describes
+                        technology presented as automated when it actually
+                        relies on human labor that is hidden or undervalued.
+                        The illusion makes machines appear more capable and
+                        independent than they are. Course examples include
+                        the eighteenth-century “Mechanical Turk” chess
+                        automaton, which concealed a human player; Amazon
+                        Mechanical Turk; and self-checkout kiosks, which
+                        shift work onto customers.
+                    </p>
+
+                    <p>
+                        <strong>Applied to AI labor.</strong> AI products are
+                        marketed as autonomous, while annotation, evaluation,
+                        and moderation are done by people who rarely appear
+                        in the story. Amazon Mechanical Turk, one of Taylor's
+                        examples, is the platform Hara et al. measured.
                     </p>
 
                     <div class="application">
-                        <span>APPLICATION TO THE ARTIFACT</span>
+                        <span>WHERE TO SEE IT</span>
                         <p>
-                            The chatbot initially presents a
-                            machine-centered experience.
-                            Revealing the workforce changes
-                            how the visitor understands the system.
+                            <a href="#experience">The chatbot reveal</a>
+                            starts with a seamless machine and then exposes
+                            the workforce behind it.
+                            <a href="#lifecycle">The lifecycle visualization</a>
+                            shows human decisions at every stage.
                         </p>
                     </div>
 
+                    <p class="citation">
+                        Taylor, A. (2018). The automation charade.
+                        <em>Logic</em>, (5).
+                    </p>
+
                 </article>
 
-                <article class="glass-card concept-card">
+                <article class="glass-card concept-card primary-concept">
 
-                    <span class="card-number">02</span>
+                    <div class="card-tags">
+                        <span class="card-number">02</span>
+                        <span class="evidence-tag documented">PRIMARY</span>
+                    </div>
 
                     <h3>The Quantified Worker</h3>
 
                     <p class="author">
-                        Ifeoma Ajunwa — Chapter 9
+                        Ifeoma Ajunwa — <em>The Quantified Worker</em>, Ch. 9 · Oct. 20
                     </p>
 
                     <p>
-                        Worker quantification involves turning
-                        aspects of employees' activities and
-                        behavior into measurable data that
-                        employers can use to monitor and manage them.
+                        <strong>Definition.</strong> Ajunwa examines how
+                        “quantified self” technologies such as wearables
+                        enter the workplace, blurring the line between
+                        employee wellness and employer surveillance and
+                        enabling continuous productivity monitoring. The
+                        course connects this to digital Taylorism: Frederick
+                        Taylor's scientific management, which broke work into
+                        timed, measurable units, carried out with digital
+                        tools.
+                    </p>
+
+                    <p>
+                        <strong>Applied to AI labor.</strong> Annotation work
+                        is commonly managed through counts, speed, and
+                        targets. TIME reported workers' pay depending on
+                        meeting performance targets. Such indicators reduce
+                        complex judgment to numbers and leave out
+                        uncertainty, skill, and emotional effort.
                     </p>
 
                     <div class="application">
-                        <span>APPLICATION TO THE ARTIFACT</span>
+                        <span>WHERE TO SEE IT</span>
                         <p>
-                            The worker simulator records task
-                            completion and elapsed time while
-                            leaving emotional effort and human
-                            context unmeasured.
+                            <a href="#labor">The worker simulation and
+                            productivity dashboard</a> record your speed and
+                            task count while showing everything they fail to
+                            measure.
                         </p>
                     </div>
+
+                    <p class="citation">
+                        Ajunwa, I. (2023). <em>The Quantified Worker</em>.
+                        Cambridge University Press. Ch. 9.
+                    </p>
+
+                    <p class="disclaimer">
+                        Applying Ajunwa's framework to AI annotation is an
+                        analytical extension; the chapter focuses on wearable
+                        technology, not this industry.
+                    </p>
 
                 </article>
 
                 <article class="glass-card concept-card">
 
-                    <span class="card-number">03</span>
+                    <div class="card-tags">
+                        <span class="card-number">03</span>
+                        <span class="evidence-tag conceptual">SUPPORTING</span>
+                    </div>
 
-                    <h3>Power of Classification</h3>
+                    <h3>The Power of Classification</h3>
 
                     <p class="author">
-                        D'Ignazio & Klein — Data Feminism, Ch. 4
+                        D'Ignazio &amp; Klein — <em>Data Feminism</em>, Ch. 4 · Nov. 3
                     </p>
 
                     <p>
-                        Classification systems reflect decisions
-                        about which distinctions matter.
-                        Categories are not automatically neutral
-                        or equally appropriate for everyone.
+                        Classification systems are constructed rather than
+                        natural or neutral, and social hierarchies can become
+                        embedded in them. As the authors put it, what gets
+                        counted counts.
                     </p>
 
                     <div class="application">
-                        <span>APPLICATION TO THE ARTIFACT</span>
+                        <span>WHERE TO SEE IT</span>
                         <p>
-                            The sentiment annotation task
-                            demonstrates how simplified categories
-                            can overlook ambiguity and context.
+                            <a href="#labor">The annotation tasks</a> force
+                            mixed or sarcastic messages into fixed categories
+                            that workers apply but rarely design.
                         </p>
                     </div>
+
+                    <p class="citation">
+                        D'Ignazio, C., &amp; Klein, L. F. (2020).
+                        <em>Data Feminism</em>. MIT Press. Ch. 4.
+                    </p>
 
                 </article>
 
                 <article class="glass-card concept-card">
 
-                    <span class="card-number">04</span>
+                    <div class="card-tags">
+                        <span class="card-number">04</span>
+                        <span class="evidence-tag conceptual">SUPPORTING</span>
+                    </div>
 
-                    <h3>The God Trick</h3>
+                    <h3>The God Trick vs. Situatedness</h3>
 
                     <p class="author">
-                        Donna Haraway, discussed in Data Feminism
+                        Donna Haraway, in <em>Data Feminism</em>, Ch. 3 · Oct. 27
                     </p>
 
                     <p>
-                        The god trick refers to the illusion
-                        of seeing everything from a supposedly
-                        neutral position without acknowledging
-                        one's own perspective or limitations.
+                        The god trick is the illusion of seeing everything
+                        from nowhere, a supposedly neutral view that hides
+                        who is looking. Situated knowledge names its
+                        perspective and limits instead.
                     </p>
 
                     <div class="application">
-                        <span>APPLICATION TO THE ARTIFACT</span>
+                        <span>WHERE TO SEE IT</span>
                         <p>
-                            This website distinguishes conceptual
-                            illustrations, hypothetical scenarios,
-                            and documented evidence rather than
-                            presenting one experience as universal.
+                            <a href="#home">The evidence labels</a> and the
+                            <a href="#about">positionality statement</a>
+                            separate documented, illustrative, and
+                            hypothetical material rather than claiming a
+                            single objective view.
                         </p>
                     </div>
+
+                    <p class="citation">
+                        D'Ignazio, C., &amp; Klein, L. F. (2020).
+                        <em>Data Feminism</em>. MIT Press. Ch. 3.
+                    </p>
+
+                </article>
+
+                <article class="glass-card concept-card">
+
+                    <div class="card-tags">
+                        <span class="card-number">05</span>
+                        <span class="evidence-tag conceptual">SUPPORTING</span>
+                    </div>
+
+                    <h3>AI Hype</h3>
+
+                    <p class="author">
+                        Bender &amp; Hanna — <em>The AI Con</em>, Chs. 1–2 · Nov. 17
+                    </p>
+
+                    <p>
+                        The authors argue that “AI” is not a coherent
+                        technical term but a marketing term, and that hype
+                        about intelligent machines distracts from what these
+                        systems actually do and who builds them.
+                    </p>
+
+                    <div class="application">
+                        <span>WHERE TO SEE IT</span>
+                        <p>
+                            <a href="#experience">The “Can AI think
+                            independently?” prompt</a> questions the
+                            assumption that fluent output means independent
+                            thought.
+                        </p>
+                    </div>
+
+                    <p class="citation">
+                        Bender, E. M., &amp; Hanna, A. (2025).
+                        <em>The AI Con</em>. Harper. Chs. 1–2.
+                    </p>
 
                 </article>
 
@@ -956,96 +1760,166 @@
 
         <!-- ETHICAL REFLECTION -->
 
-        <section class="section" id="about">
+        <section class="section" id="about" aria-labelledby="about-title">
 
-            <p class="eyebrow">07 / RESPONSIBILITY</p>
+            <p class="eyebrow">08 / RESPONSIBILITY</p>
 
-            <h2>Technology is never just technology.</h2>
+            <h2 id="about-title">Technology is never just technology.</h2>
 
             <div class="card-grid">
 
+                <!-- APPROVAL NEEDED: Positionality statement drafted for Gianluca Zurlo's review. Edit or replace before submission. -->
                 <article class="glass-card">
 
                     <h3>Positionality</h3>
 
                     <p>
-                        As an Applied Data Analytics student,
-                        I approach AI through an interest in
-                        technology, data, and its applications.
-                        This perspective does not give me
-                        firsthand knowledge of outsourced
-                        AI workers' experiences.
+                        I am an Applied Data Analytics student at Syracuse
+                        University. I use AI tools, and I am interested in
+                        emerging technologies. I examine these systems as a
+                        student and technology user, not as someone who has
+                        worked in data annotation or content moderation.
+                    </p>
+
+                    <p>
+                        As a user, I benefit from the labor this project
+                        describes. That position gives me a reason to ask
+                        these questions, but not firsthand knowledge of
+                        what this work is like.
                     </p>
 
                 </article>
 
                 <article class="glass-card">
 
-                    <h3>Representation</h3>
+                    <h3>Whose voices are here, and whose are missing</h3>
 
                     <p>
-                        This project focuses on often-overlooked
-                        workers rather than exclusively centering
-                        technology companies and their products.
-                        However, it does not contain original
-                        interviews with AI workers.
+                        Represented: workers quoted by journalists, worker
+                        researchers in the Data Workers' Inquiry, and survey
+                        respondents. Missing: workers bound by non-disclosure
+                        agreements, workers who are not organized, workers
+                        who do not write in English, and anyone I could not
+                        reach. This project contains no original interviews.
                     </p>
 
                 </article>
 
                 <article class="glass-card">
 
-                    <h3>Ethical Limitations</h3>
+                    <h3>Geography and difference</h3>
 
                     <p>
-                        The worker simulation cannot reproduce
-                        the financial pressures, psychological
-                        harms, or employment conditions of
-                        actual workers. Its purpose is to
-                        encourage reflection, not to claim
-                        an equivalent lived experience.
+                        The evidence concentrates on Kenya, the United
+                        States, Lebanon, Germany, and global crowdwork
+                        platforms. Conditions vary between AI companies,
+                        outsourcing contractors, platforms, countries, and
+                        contract types. Employees of a vendor and
+                        self-employed platform workers have very different
+                        protections.
                     </p>
 
                 </article>
 
                 <article class="glass-card">
 
-                    <h3>Privacy & Accessibility</h3>
+                    <h3>Bias in the sources</h3>
 
                     <p>
-                        The website does not request personal
-                        information or store user responses.
-                        Simulations use fictional examples,
-                        with keyboard controls, readable text,
-                        and reduced-motion support.
+                        Investigative journalism tends to focus on the
+                        worst cases, and companies dispute its figures.
+                        Surveys rely on workers who chose to respond.
+                        Advocacy reports have explicit goals. I present
+                        company responses alongside worker accounts and
+                        label each source's method.
                     </p>
 
                 </article>
 
             </div>
 
-            <div class="quote-panel">
+            <div class="commitments">
 
-                <p class="eyebrow">INTENDED AUDIENCE</p>
+                <details class="methodology">
+                    <summary>The limits of a simulation</summary>
+                    <p>
+                        The worker simulation cannot reproduce financial
+                        pressure, job insecurity, surveillance, or exposure
+                        to harmful content. It uses fictional, non-disturbing
+                        examples on purpose. Its goal is reflection, not a
+                        claim to equivalent lived experience.
+                    </p>
+                </details>
 
-                <h3>
-                    The next generation of technology professionals.
-                </h3>
+                <details class="methodology">
+                    <summary>Avoiding sensationalism</summary>
+                    <p>
+                        Some reporting on this topic describes graphic
+                        material. This site does not reproduce it, does not
+                        use invented portraits, and does not simulate
+                        trauma. Workers are presented with their roles,
+                        expertise, and demands, not only their hardships.
+                    </p>
+                </details>
 
-                <p>
-                    This artifact is designed for university
-                    students, AI users, and future technology
-                    professionals. It could be used in an
-                    introductory data ethics course or a
-                    university AI literacy workshop.
-                </p>
+                <details class="methodology">
+                    <summary>Privacy, consent, and quotation</summary>
+                    <p>
+                        Quotations are copied exactly from published sources
+                        and linked. Anonymous workers remain anonymous.
+                        Names appear only where workers published under
+                        their own names. The site collects no visitor data
+                        and stores no responses.
+                    </p>
+                </details>
 
-                <p>
-                    Its goal is to encourage people to consider
-                    worker well-being, fair compensation,
-                    transparency, and accountability when
-                    evaluating artificial intelligence.
-                </p>
+            </div>
+
+            <div class="panel ledger">
+
+                <p class="technical-label">EVIDENCE LEDGER</p>
+
+                <h3>What kind of claim is each part of this site?</h3>
+
+                <div class="table-wrap">
+                    <table>
+                        <caption class="sr-only">Evidence type for each feature of the website</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Feature</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">What it can and cannot show</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Neural network and lifecycle graphics</th>
+                                <td><span class="evidence-tag conceptual">CONCEPTUAL</span></td>
+                                <td>Where human work fits; not how many people or how much work.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Chatbot</th>
+                                <td><span class="evidence-tag illustrative">ILLUSTRATIVE</span></td>
+                                <td>How interfaces hide labor; scripted, with no live model.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Worker simulation</th>
+                                <td><span class="evidence-tag illustrative">ILLUSTRATIVE</span></td>
+                                <td>The limits of metrics; not real tasks, volumes, or conditions.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Compensation calculator</th>
+                                <td><span class="evidence-tag hypothetical">HYPOTHETICAL</span></td>
+                                <td>The arithmetic of unpaid time; not any worker's real wage.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Research cards, charts, and voices</th>
+                                <td><span class="evidence-tag documented">DOCUMENTED</span></td>
+                                <td>Specific published findings, each limited to its own setting.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
             </div>
 
@@ -1053,25 +1927,25 @@
 
                 <p class="eyebrow">YOUR TURN</p>
 
-                <h3>
+                <h3 id="reflection-title">
                     What should responsible AI prioritize?
                 </h3>
 
-                <div class="reflection-options">
+                <div class="reflection-options" role="group" aria-labelledby="reflection-title">
 
-                    <button data-reflection="pay">
+                    <button type="button" data-reflection="pay">
                         Fair compensation
                     </button>
 
-                    <button data-reflection="safety">
+                    <button type="button" data-reflection="safety">
                         Worker safety
                     </button>
 
-                    <button data-reflection="transparency">
+                    <button type="button" data-reflection="transparency">
                         Transparency
                     </button>
 
-                    <button data-reflection="voice">
+                    <button type="button" data-reflection="voice">
                         Worker participation
                     </button>
 
@@ -1091,13 +1965,91 @@
 
         </section>
 
+        <!-- AUDIENCE AND IMPACT -->
+
+        <section class="section" id="impact" aria-labelledby="impact-title">
+
+            <p class="eyebrow">09 / AUDIENCE &amp; IMPACT</p>
+
+            <h2 id="impact-title">Built for the people who will build AI.</h2>
+
+            <p class="section-intro">
+                The primary audience is university students, especially
+                those studying data analytics, computer science,
+                information technology, and artificial intelligence.
+                Many already use AI tools every day, and many will go on
+                to design, buy, or manage them.
+            </p>
+
+            <div class="use-grid">
+
+                <div class="use-card">
+                    <span class="card-number">01</span>
+                    <h3>In the classroom</h3>
+                    <p>
+                        An interactive resource an instructor can walk
+                        through in a data ethics or AI literacy session,
+                        section by section.
+                    </p>
+                </div>
+
+                <div class="use-card">
+                    <span class="card-number">02</span>
+                    <h3>In responsible-AI discussions</h3>
+                    <p>
+                        A shared reference for conversations about how AI is
+                        built, not only what it can do.
+                    </p>
+                </div>
+
+                <div class="use-card">
+                    <span class="card-number">03</span>
+                    <h3>Among students who use AI</h3>
+                    <p>
+                        A link students can share with classmates who rely
+                        on AI tools, to prompt questions about where those
+                        tools come from.
+                    </p>
+                </div>
+
+                <div class="use-card">
+                    <span class="card-number">04</span>
+                    <h3>As a starting point</h3>
+                    <p>
+                        An opening for conversations about labor
+                        transparency, fair pay, and accountability in
+                        technology careers.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="quote-panel">
+
+                <p class="eyebrow">REALISTIC IMPACT</p>
+
+                <h3>Awareness is a first step, not a solution.</h3>
+
+                <p>
+                    A website cannot fix global labor inequality. What it
+                    can do is change what students notice. A future
+                    engineer who asks who labeled a dataset, what they were
+                    paid, and whether they could speak about their work is
+                    better placed to push for transparency, fair contracts,
+                    and accountability later.
+                </p>
+
+            </div>
+
+        </section>
+
         <!-- SOURCES -->
 
-        <section class="section" id="sources">
+        <section class="section" id="sources" aria-labelledby="sources-title">
 
-            <p class="eyebrow">08 / DOCUMENTATION</p>
+            <p class="eyebrow">10 / DOCUMENTATION</p>
 
-            <h2>Sources & methodology.</h2>
+            <h2 id="sources-title">Sources &amp; methodology.</h2>
 
             <div class="panel references">
 
@@ -1105,68 +2057,156 @@
 
                 <p>
                     Taylor, A. (2018).
-                    The Automation Charade. Logic.
-                    <a href="https://logicmag.io/failure/the-automation-charade/">
-                        Read article ↗
+                    The automation charade. <em>Logic</em>, (5).
+                    <a href="https://logicmag.io/failure/the-automation-charade/"
+                       target="_blank" rel="noopener noreferrer">
+                        Read article ↗<span class="sr-only"> (opens in a new tab)</span>
                     </a>
                 </p>
 
                 <p>
                     Ajunwa, I. (2023).
-                    The Quantified Worker: Law and Technology
-                    in the Modern Workplace.
+                    <em>The Quantified Worker: Law and Technology
+                    in the Modern Workplace.</em>
                     Cambridge University Press.
                     Chapter 9: Wearable Tech:
                     The Quantified Self at Work.
                 </p>
 
                 <p>
-                    D'Ignazio, C., & Klein, L. F. (2020).
-                    Data Feminism. MIT Press.
-                    Chapters 3 and 4.
-                    <a href="https://data-feminism.mitpress.mit.edu/">
-                        Read book ↗
+                    D'Ignazio, C., &amp; Klein, L. F. (2020).
+                    <em>Data Feminism.</em> MIT Press.
+                    Introduction and Chapters 3 and 4.
+                    <a href="https://data-feminism.mitpress.mit.edu/"
+                       target="_blank" rel="noopener noreferrer">
+                        Read book ↗<span class="sr-only"> (opens in a new tab)</span>
                     </a>
                 </p>
 
                 <p>
-                    Bender, E. M., & Hanna, A. (2025).
-                    The AI Con: How to Fight Big Tech's Hype
-                    and Create the Future We Want.
+                    Bender, E. M., &amp; Hanna, A. (2025).
+                    <em>The AI Con: How to Fight Big Tech's Hype
+                    and Create the Future We Want.</em>
                     Harper. Chapters 1 and 2.
                 </p>
 
                 <h3>External evidence</h3>
 
                 <p>
+                    Berg, J., Furrer, M., Harmon, E., Rani, U., &amp;
+                    Silberman, M. S. (2018).
+                    <em>Digital labour platforms and the future of work:
+                    Towards decent work in the online world.</em>
+                    International Labour Organization.
+                    <a href="https://www.ilo.org/publications/digital-labour-platforms-and-future-work-towards-decent-work-online-world"
+                       target="_blank" rel="noopener noreferrer">
+                        Read report ↗<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                </p>
+
+                <p>
+                    Gray, M. L., &amp; Suri, S. (2019).
+                    <em>Ghost work: How to stop Silicon Valley from
+                    building a new global underclass.</em>
+                    Houghton Mifflin Harcourt.
+                </p>
+
+                <p>
+                    Hara, K., Adams, A., Milland, K., Savage, S.,
+                    Callison-Burch, C., &amp; Bigham, J. P. (2018).
+                    A data-driven analysis of workers' earnings on Amazon
+                    Mechanical Turk. In <em>Proceedings of the 2018 CHI
+                    Conference on Human Factors in Computing Systems.</em>
+                    ACM. https://doi.org/10.1145/3173574.3174023
+                    <a href="https://arxiv.org/abs/1712.05796"
+                       target="_blank" rel="noopener noreferrer">
+                        Read preprint ↗<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                </p>
+
+                <p>
+                    Al-Hammada, R. (2024). “If I had another job, I would
+                    not accept data annotation tasks”: How Syrian refugees
+                    in Lebanon train AI. <em>Data Workers' Inquiry.</em>
+                    <a href="https://data-workers.org/roukaya/"
+                       target="_blank" rel="noopener noreferrer">
+                        Read report ↗<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                </p>
+
+                <p>
+                    Mohamadi Bozorg, S. (2024). In the colony of blooded
+                    eyes: A trilogy on working conditions as a content
+                    moderator in Germany. <em>Data Workers' Inquiry.</em>
+                    <a href="https://data-workers.org/sakine/"
+                       target="_blank" rel="noopener noreferrer">
+                        Read essay ↗<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                </p>
+
+                <p>
+                    Okinyi, M. (2024). Impact of Remotasks' closure on
+                    Kenyan workers. <em>Data Workers' Inquiry.</em>
+                    <a href="https://data-workers.org/mophat/"
+                       target="_blank" rel="noopener noreferrer">
+                        Read report ↗<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                </p>
+
+                <p>
                     Perrigo, B. (2023, January 18).
-                    Exclusive: OpenAI Used Kenyan Workers
-                    on Less Than $2 Per Hour to Make
-                    ChatGPT Less Toxic. TIME.
-                    <a href="https://time.com/6247678/openai-chatgpt-kenya-workers/">
-                        Read investigation ↗
+                    Exclusive: OpenAI used Kenyan workers
+                    on less than $2 per hour to make
+                    ChatGPT less toxic. <em>TIME.</em>
+                    <a href="https://time.com/6247678/openai-chatgpt-kenya-workers/"
+                       target="_blank" rel="noopener noreferrer">
+                        Read investigation ↗<span class="sr-only"> (opens in a new tab)</span>
                     </a>
                 </p>
 
                 <h3>Data processing</h3>
 
                 <p>
-                    The website combines course concepts,
-                    a reported case study, fictional annotation
-                    exercises, conceptual network visualizations,
-                    and a hypothetical compensation model.
-                    These forms of evidence are identified
-                    separately to avoid misleading comparisons.
+                    The website combines course concepts, published
+                    research, investigative reporting, worker-authored
+                    reports, fictional annotation exercises, conceptual
+                    visualizations, and a hypothetical compensation model.
+                    Each is labeled by evidence type to avoid misleading
+                    comparisons.
+                </p>
+
+                <p>
+                    Figures were copied from the original publications
+                    without adjustment. The ILO regional chart uses four
+                    figures from one survey and one measure. The unpaid-time
+                    chart pairs two figures from within each study. Minutes
+                    per passage in the simulation context panel were
+                    calculated as 540 minutes divided by the passages per
+                    shift reported by TIME.
                 </p>
 
                 <h3>AI-use disclosure</h3>
 
+                <!-- APPROVAL NEEDED: Confirm every statement in this disclosure before submission. Check it against the assignment's AI citation requirements. -->
                 <p>
-                    ChatGPT assisted only with brainstorming,
-                    code debugging, and preliminary trial checks.
-                    The final interpretation, evidence selection,
-                    source verification, and creative decisions
-                    were made by Gianluca Zurlo.
+                    ChatGPT (OpenAI) assisted with brainstorming, code
+                    debugging, and preliminary trial checks.
+                </p>
+
+                <p>
+                    Claude (Anthropic), used through Claude Code, assisted
+                    with website development and code generation, design
+                    and accessibility revisions, locating and summarizing
+                    research sources, organizing course concepts, and
+                    drafting text for the evidence, worker-voices, concepts,
+                    responsibility, and audience sections.
+                </p>
+
+                <p>
+                    Gianluca Zurlo chose the topic, thesis, and design
+                    direction, decided which content to keep, and is
+                    responsible for the final interpretation and review of
+                    all content.
                 </p>
 
             </div>
@@ -1175,18 +2215,19 @@
 
         <!-- CLOSING STATEMENT -->
 
-        <section class="closing">
+        <section class="closing" aria-labelledby="closing-title">
 
             <p class="eyebrow">END OF EXPERIENCE / BEGIN REFLECTION</p>
 
-            <h2>
+            <h2 id="closing-title">
                 Behind every system<br>
                 is a <span class="gradient-text">human story.</span>
             </h2>
 
-            <p>
-                What would change if the people behind
-                artificial intelligence were no longer invisible?
+            <p class="closing-question">
+                When we celebrate what artificial intelligence can do,
+                how often do we consider the people whose labor makes
+                it possible?
             </p>
 
             <a href="#home" class="primary-button">
@@ -1207,7 +2248,7 @@
 
         <p>Fall 2026 / Individual Final Project</p>
 
-        <a href="#sources">Sources & Methodology</a>
+        <a href="#sources">Sources &amp; Methodology</a>
 
     </footer>
 
