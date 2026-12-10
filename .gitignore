@@ -1,0 +1,14 @@
+# Local-only course materials and review notes (do not publish)
+course-materials/
+FINAL_REVIEW.md
+
+# Testing and tooling output
+node_modules/
+test-results/
+playwright-report/
+screenshots/
+
+# System and secrets
+.DS_Store
+.env
+.env.*

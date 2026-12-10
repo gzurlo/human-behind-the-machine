@@ -156,7 +156,13 @@ if (!reducedMotion.matches &&
 
     resize();
 
-    window.addEventListener("resize", resize);
+    // Re-measure whenever the canvas itself changes size
+    // (window resizes, font loading, or layout shifts).
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(resize).observe(canvas);
+    } else {
+        window.addEventListener("resize", resize);
+    }
 
     canvas.addEventListener("pointermove", event => {
 
@@ -601,7 +607,7 @@ if (!reducedMotion.matches &&
             question:
                 "Who decides which categories are used?",
             evidence:
-                "Documented example: surveys and platform log data show people completing small, low-paid labeling tasks on crowdwork platforms (Section 05)."
+                "Documented example: surveys and platform log data show people completing small, low-paid labeling tasks on microwork platforms. Muldoon et al. (2024) place this work in an \"artificial intelligence data pipeline\" that runs from data preparation to model evaluation (Section 05)."
         },
 
         {
@@ -623,7 +629,7 @@ if (!reducedMotion.matches &&
             question:
                 "What working conditions support responsible evaluation?",
             evidence:
-                "Documented example: TIME reported Kenyan workers labeling harmful text so a system could learn to detect toxic content (Section 05)."
+                "Documented example: TIME reported Kenyan workers labeling harmful text so a system could learn to detect toxic content, and Fairwork lists model evaluation among the AI services microwork platforms sell (Section 05)."
         },
 
         {
@@ -895,7 +901,13 @@ if (!reducedMotion.matches &&
         });
 
     resize();
-    window.addEventListener("resize", resize);
+    // Re-measure whenever the canvas itself changes size
+    // (window resizes, font loading, or layout shifts).
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(resize).observe(canvas);
+    } else {
+        window.addEventListener("resize", resize);
+    }
 
     function animate(time) {
 
@@ -1032,9 +1044,11 @@ if (!reducedMotion.matches &&
 
     }
 
+    // Refresh several times per second so the display never
+    // lags the real elapsed time by more than a fraction of a second.
     setInterval(() => {
         if (!finished) updateTimer();
-    }, 1000);
+    }, 250);
 
     function setProgress() {
 

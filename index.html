@@ -22,8 +22,8 @@
     <div id="scroll-progress" aria-hidden="true"></div>
 
     <nav class="navbar" aria-label="Primary">
-        <a href="#home" class="logo" aria-label="Human slash Machine, return to top">
-            HUMAN<span>/</span>MACHINE.
+        <a href="#home" class="logo">
+            HUMAN<span>/</span>MACHINE.<span class="sr-only"> Return to top</span>
         </a>
 
         <div class="nav-links">
@@ -67,6 +67,7 @@
                     artificial intelligence.
                 </p>
 
+                <!-- APPROVAL NEEDED: Proposed thesis (from Gianluca Zurlo's draft). Confirm final wording before submission. -->
                 <div class="thesis" aria-labelledby="thesis-label">
 
                     <p class="thesis-label" id="thesis-label">
@@ -74,20 +75,25 @@
                     </p>
 
                     <p class="thesis-lead">
-                        Artificial intelligence is often presented as an
-                        autonomous technological achievement, yet its
-                        development depends on an extensive human workforce
-                        whose contributions frequently remain invisible.
+                        Artificial intelligence is marketed as an autonomous
+                        technological achievement, yet its development
+                        depends on a largely invisible human workforce.
                     </p>
 
                     <p class="thesis-body">
-                        This invisibility obscures working conditions,
-                        economic inequalities, and the human judgment that
-                        makes AI systems possible. By making this labor
-                        visible, this project challenges the perception of
-                        AI as an entirely automated technology and encourages
-                        greater accountability for the people behind it.
+                        By obscuring the labor, judgment, and working
+                        conditions behind these systems, the narrative of
+                        automation can reinforce economic inequalities and
+                        weaken accountability. Recognizing the people behind
+                        AI is essential to understanding its true social
+                        costs and building more responsible technology.
                     </p>
+
+                    <ol class="thesis-points" aria-label="Three central arguments">
+                        <li><span>01</span> AI development depends on human labor.</li>
+                        <li><span>02</span> Hiding that labor can hide unequal conditions and power.</li>
+                        <li><span>03</span> Responsible AI must count workers, not only performance.</li>
+                    </ol>
 
                 </div>
 
@@ -347,6 +353,10 @@
                     automated. The human work happens before and around
                     it: preparing data, judging outputs, reviewing harmful
                     material, and maintaining the system.
+                    Researchers call much of this <em>AI data work</em>:
+                    labor “through data preparation and model evaluation”
+                    (Muldoon et al., 2024). How it is organized, and paid,
+                    varies widely.
                 </p>
 
                 <div class="card-grid">
@@ -401,13 +411,14 @@
             </div>
 
             <div class="insight">
-                <p class="eyebrow">WHY THIS MATTERS / FAUXTOMATION</p>
+                <p class="eyebrow">ARGUMENT 01 / FAUXTOMATION</p>
                 <p>
                     The polished interface invites you to see a
                     self-sufficient machine. Astra Taylor calls this
-                    effect <em>fauxtomation</em>: presenting technology
-                    as more automated than it is, so the labor behind
-                    it disappears from view. The first step toward
+                    effect <em>fauxtomation</em>. In her words, “We mistake
+                    fauxtomation for the real thing, reinforcing the
+                    illusion that machines are smarter than they really
+                    are” (Taylor, 2018). The first step toward
                     accountability is noticing who is missing from
                     the picture.
                 </p>
@@ -497,7 +508,9 @@
                     <p id="stage-evidence" class="stage-evidence">
                         Documented example: surveys and platform log data
                         show people completing small, low-paid labeling
-                        tasks on crowdwork platforms (Section 05).
+                        tasks on microwork platforms. Muldoon et al. (2024)
+                        place this work in an “artificial intelligence data pipeline” that runs
+                        from data preparation to model evaluation (Section 05).
                     </p>
 
                     <p id="stage-question" class="reflection">
@@ -515,7 +528,7 @@
             </div>
 
             <div class="insight">
-                <p class="eyebrow">WHY THIS MATTERS / FAUXTOMATION</p>
+                <p class="eyebrow">ARGUMENT 01 / HUMAN LABOR AT EVERY STAGE</p>
                 <p>
                     Human judgment appears at every stage, yet public
                     descriptions of AI usually mention only the model.
@@ -658,7 +671,9 @@
                     </div>
 
                     <p class="disclaimer">
-                        Illustrative dashboard. Your activity
+                        The timer starts when you select your first
+                        answer and stops when you complete the
+                        simulation. Illustrative dashboard: your activity
                         stays in this browser and is not saved.
                     </p>
 
@@ -674,7 +689,7 @@
 
             <details class="methodology pace-panel">
 
-                <summary>Documented context: how fast was real work expected to be?</summary>
+                <summary>Documented context: how is real platform work measured?</summary>
 
                 <p>
                     <span class="evidence-tag documented">DOCUMENTED</span>
@@ -711,11 +726,22 @@
                     the AI industry as a whole.
                 </p>
 
+                <p>
+                    <span class="evidence-tag documented">DOCUMENTED</span>
+                    Across digital labour platforms more broadly, the
+                    ILO reports that algorithms “assess, evaluate and rate
+                    platform worker performance,” and that some online
+                    web-based platforms use tools that “automatically
+                    capture screenshots or keyboard strokes” (ILO, 2021).
+                    This describes platform work in general, not AI data
+                    work specifically.
+                </p>
+
             </details>
 
             <div class="quote-panel">
 
-                <p class="eyebrow">WHY THIS MATTERS / THE QUANTIFIED WORKER</p>
+                <p class="eyebrow">ARGUMENT 02 / THE QUANTIFIED WORKER</p>
 
                 <h3>
                     What happens when the system measures
@@ -820,9 +846,10 @@
                     </div>
 
                     <p class="disclaimer">
-                        The ILO preset sets 6 paid hours and 2 unpaid hours,
-                        matching the survey's reported average of 20 unpaid
-                        minutes per paid hour. It leaves your hypothetical
+                        The ILO preset sets 6 paid hours and 2 unpaid hours:
+                        20 unpaid minutes per paid hour, the average the ILO
+                        reports for workers on microtask platforms (ILO, 2021;
+                        survey data from 2017). It leaves your hypothetical
                         wage unchanged. Unpaid time can include searching
                         for tasks, unpaid qualification tests, and rejected work.
                     </p>
@@ -865,11 +892,11 @@
 
                 <div>
                     <span class="evidence-tag documented">DOCUMENTED</span>
-                    <p class="technical-label">ILO SURVEY / FIVE MICROTASK PLATFORMS / 2017</p>
+                    <p class="technical-label">ILO 2021 / MICROTASK PLATFORM WORKERS / 2017 SURVEY</p>
                     <p class="reference-figure">
-                        $4.43 <span aria-hidden="true">→</span><span class="sr-only">falls to</span> <span class="amber-text">$3.31</span>
+                        $4.4 <span aria-hidden="true">→</span><span class="sr-only">falls to</span> <span class="amber-text">$3.3</span>
                     </p>
-                    <p>Average hourly earnings: paid work only, then including unpaid time.</p>
+                    <p>Average hourly earnings: paid time only, then including unpaid time.</p>
                 </div>
 
                 <div>
@@ -914,7 +941,7 @@
             </details>
 
             <div class="insight">
-                <p class="eyebrow">WHY THIS MATTERS</p>
+                <p class="eyebrow">ARGUMENT 02 / HIDDEN COSTS</p>
                 <p>
                     An advertised rate can look fair while the real
                     rate is much lower, because the time that does not
@@ -936,10 +963,10 @@
             <h2 id="research-title">Beyond the interface.</h2>
 
             <p class="section-intro">
-                Three empirical sources, each using a different method,
-                plus one book that frames the problem. Open each card's
-                methodology panel to see how the evidence was gathered
-                and where it stops.
+                One investigative report and three empirical studies, each
+                using a different method. Open a card's methodology panel
+                to see who was studied, where, how, and where the evidence
+                stops.
             </p>
 
             <div class="research-grid">
@@ -949,8 +976,8 @@
                 <article class="glass-card research-card" id="time-card">
 
                     <div class="card-tags">
-                        <span class="evidence-tag documented">DOCUMENTED</span>
-                        <span class="technical-label">INVESTIGATIVE JOURNALISM / KENYA / 2023</span>
+                        <span class="evidence-tag documented">INVESTIGATIVE REPORTING</span>
+                        <span class="technical-label">CASE STUDY / KENYA / 2021–2022</span>
                     </div>
 
                     <h3>The workers behind AI safety</h3>
@@ -964,11 +991,15 @@
                     </p>
 
                     <p>
-                        Billy Perrigo reported that Kenyan workers employed
-                        by the outsourcing firm Sama labeled harmful text so
-                        that OpenAI could build systems to detect toxic
-                        content. According to documents TIME reviewed,
-                        OpenAI paid Sama an hourly rate of $12.50 per worker.
+                        Workers employed in Nairobi by Sama, an outsourcing
+                        firm contracted by OpenAI, labeled harmful text so
+                        that a system could learn to detect toxic content.
+                        According to documents TIME reviewed, OpenAI paid
+                        Sama an hourly rate of $12.50 per worker. One worker
+                        described suffering recurring visions after reading
+                        the material, and all four workers interviewed said
+                        counseling sessions were unhelpful and rare
+                        <cite class="inline-cite">(Perrigo, 2023)</cite>.
                     </p>
 
                     <div class="dispute">
@@ -977,38 +1008,46 @@
                             Sama said workers could earn between $1.46 and
                             $3.74 per hour after taxes, that the $12.50 rate
                             covered all costs such as infrastructure, salary,
-                            and benefits, and that workers were asked to label
-                            70 passages per shift rather than up to 250. Sama
-                            also said employees had access to individual and
-                            group sessions with licensed therapists; the four
-                            workers TIME interviewed said sessions were
-                            unhelpful and rare.
+                            and benefits, that workers were asked to label 70
+                            passages per shift rather than up to 250, and that
+                            employees had access to individual and group
+                            sessions with licensed therapists.
                         </p>
                     </div>
 
                     <details class="methodology">
-                        <summary>Methodology &amp; limitations</summary>
+                        <summary>Methodology, sample &amp; limitations</summary>
                         <p>
-                            <strong>Method:</strong> TIME reviewed hundreds of
+                            <strong>Author:</strong> Billy Perrigo, <cite>TIME</cite>,
+                            January 18, 2023.
+                        </p>
+                        <p>
+                            <strong>Method:</strong> review of hundreds of
                             pages of internal Sama and OpenAI documents,
-                            including payslips, and interviewed four Sama
+                            including payslips, plus interviews with four Sama
                             employees who spoke anonymously.
                         </p>
                         <p>
-                            <strong>Scope:</strong> one outsourcing contract
+                            <strong>Population:</strong> one contract
                             involving about three dozen workers in Nairobi,
-                            which Sama ended in February 2022, eight months
-                            early. OpenAI said Sama was responsible for pay
-                            and mental-health provisions.
+                            Kenya, which Sama ended in February 2022, eight
+                            months early. OpenAI said Sama was responsible for
+                            pay and mental-health provisions.
                         </p>
                         <p>
-                            <strong>Limitations:</strong> a small number of
-                            interviews; key figures are disputed by the
-                            company; it describes one arrangement in one
-                            country at one time, not a global average or a
-                            current industry wage.
+                            <strong>Limitations:</strong> four interviews; key
+                            figures disputed by the company; one historical
+                            arrangement, not an industry-wide average or a
+                            current wage.
                         </p>
                     </details>
+
+                    <p class="thesis-link">
+                        <span>SUPPORTS ARGUMENT 02</span>
+                        A product presented as safe and automated relied on
+                        low-paid, psychologically costly human work that users
+                        never saw.
+                    </p>
 
                     <a class="source-link"
                        href="https://time.com/6247678/openai-chatgpt-kenya-workers/"
@@ -1019,61 +1058,154 @@
 
                 </article>
 
-                <!-- ILO -->
+                <!-- FAIRWORK -->
+
+                <article class="glass-card research-card" id="fairwork-card">
+
+                    <div class="card-tags">
+                        <span class="evidence-tag documented">EMPIRICAL RESEARCH</span>
+                        <span class="technical-label">PLATFORM RATINGS / 94 COUNTRIES / 2023</span>
+                    </div>
+
+                    <h3>How fair are platforms?</h3>
+
+                    <strong class="research-number">
+                        12 of 15
+                    </strong>
+
+                    <p class="research-unit">
+                        Platforms with evidence of meeting no more than 3 of 10 fair-work thresholds
+                    </p>
+
+                    <p>
+                        Fairwork rated 15 online labor platforms against five
+                        principles: fair pay, conditions, contracts,
+                        management, and representation. Microwork platforms
+                        offering AI services such as data annotation and model
+                        evaluation (Appen, Clickworker, Scale/Remotasks,
+                        Microworkers, and Amazon Mechanical Turk) were among
+                        the lowest scores <cite class="inline-cite">(Fairwork, 2023)</cite>.
+                    </p>
+
+                    <p>
+                        Surveyed workers on those microwork platforms averaged
+                        17 h 12 min of paid and 6 h 18 min of unpaid work per
+                        week, and about $2.15 per hour overall.
+                    </p>
+
+                    <details class="methodology">
+                        <summary>Methodology, sample &amp; limitations</summary>
+                        <p>
+                            <strong>Authors:</strong> Jonas C. L. Valente and
+                            Mark Graham, for the Fairwork project at the
+                            University of Oxford, 2023.
+                        </p>
+                        <p>
+                            <strong>Method:</strong> desk research, interviews
+                            with platform managers, and a worker survey
+                            (February–May 2023). Each principle has two
+                            thresholds worth one point, for a maximum of 10.
+                            Points are awarded only when there is clear
+                            evidence that a threshold is met.
+                        </p>
+                        <p>
+                            <strong>Sample:</strong> 752 workers in 94
+                            countries after data cleaning; almost 250 on the
+                            microwork platforms.
+                        </p>
+                        <p>
+                            <strong>Limitations:</strong> a low score means
+                            researchers could not find evidence that a platform
+                            met a threshold; it does not prove every worker
+                            experienced every harm. The survey does not aim to
+                            be representative. Most of the 15 platforms are
+                            general freelancing sites, not AI companies.
+                        </p>
+                    </details>
+
+                    <p class="thesis-link">
+                        <span>SUPPORTS ARGUMENTS 02 &amp; 03</span>
+                        The platforms supplying human labor to AI firms rarely
+                        showed evidence of minimum-wage policies, fair
+                        contracts, or worker representation.
+                    </p>
+
+                    <a class="source-link"
+                       href="https://fairwork.oii.ox.ac.uk/en/fw/publications/fairwork-cloudwork-ratings-2023-work-in-the-planetary-labour-market/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Read the Fairwork report ↗<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+
+                </article>
+
+                <!-- ILO WESO 2021 -->
 
                 <article class="glass-card research-card" id="ilo-card">
 
                     <div class="card-tags">
-                        <span class="evidence-tag documented">DOCUMENTED</span>
-                        <span class="technical-label">INTERNATIONAL SURVEY / 75 COUNTRIES / 2018</span>
+                        <span class="evidence-tag documented">EMPIRICAL RESEARCH</span>
+                        <span class="technical-label">GLOBAL SURVEYS / 100 COUNTRIES / 2021</span>
                     </div>
 
                     <h3>Twenty unpaid minutes per hour</h3>
 
                     <strong class="research-number">
-                        $2.16
+                        $4.4 → $3.3
                     </strong>
 
                     <p class="research-unit">
-                        Median hourly earnings, paid and unpaid time combined (2017)
+                        Average hourly earnings on microtask platforms, before and after counting unpaid time
                     </p>
 
                     <p>
-                        The International Labour Organization surveyed
-                        microtask workers on five globally operating
-                        platforms. On average, workers spent 20 minutes on
-                        unpaid activities, such as searching for tasks and
-                        taking unpaid qualification tests, for every hour
-                        of paid work.
+                        The International Labour Organization found that
+                        workers on online web-based platforms work about 27
+                        hours a week, roughly a third of it unpaid. On
+                        microtask platforms, workers spend about 20 minutes on
+                        unpaid work for every paid hour
+                        <cite class="inline-cite">(ILO, 2021)</cite>.
                     </p>
 
                     <p>
-                        Nearly two-thirds of the American workers surveyed
-                        on Amazon Mechanical Turk earned less than the US
-                        federal minimum wage of $7.25 per hour.
+                        The report also describes algorithmic management:
+                        ratings, rejection of work, and account deactivation
+                        that limit workers' control over their own labor.
                     </p>
 
                     <details class="methodology">
-                        <summary>Methodology &amp; limitations</summary>
+                        <summary>Methodology, sample &amp; limitations</summary>
                         <p>
-                            <strong>Method:</strong> surveys in 2015 and 2017
-                            covering 3,500 workers in 75 countries on Amazon
-                            Mechanical Turk, CrowdFlower, Clickworker,
-                            Microworkers, and Prolific, plus follow-up
-                            interviews.
+                            <strong>Author:</strong> International Labour
+                            Organization, <cite>World Employment and Social
+                            Outlook 2021</cite>.
                         </p>
                         <p>
-                            <strong>Limitations:</strong> the report notes
-                            there is no database that allows a random,
-                            representative sample of crowdworkers. Workers
-                            self-selected into the survey. Microtask
-                            platforms are only one part of AI data work, and
-                            the data predate today's generative-AI boom.
+                            <strong>Method &amp; sample:</strong> surveys and
+                            interviews with about 12,000 workers in 100
+                            countries, plus businesses and platform companies.
+                            The microtask earnings come from the ILO's 2017
+                            global crowdworker survey; freelance figures from
+                            2019–20.
+                        </p>
+                        <p>
+                            <strong>Limitations:</strong> covers the whole
+                            platform economy, including taxi and delivery
+                            work, so its findings should not be applied to AI
+                            workers alone. The microtask data predate the
+                            generative-AI boom.
                         </p>
                     </details>
 
+                    <p class="thesis-link">
+                        <span>SUPPORTS ARGUMENT 02</span>
+                        Advertised pay overstates real earnings when searching,
+                        tests, and rejected work go unpaid. This is the logic
+                        of the calculator in Section 04.
+                    </p>
+
                     <a class="source-link"
-                       href="https://www.ilo.org/publications/digital-labour-platforms-and-future-work-towards-decent-work-online-world"
+                       href="https://www.ilo.org/publications/flagship-reports/role-digital-labour-platforms-transforming-world-work"
                        target="_blank"
                        rel="noopener noreferrer">
                         Read the ILO report ↗<span class="sr-only"> (opens in a new tab)</span>
@@ -1086,8 +1218,8 @@
                 <article class="glass-card research-card" id="hara-card">
 
                     <div class="card-tags">
-                        <span class="evidence-tag documented">DOCUMENTED</span>
-                        <span class="technical-label">PEER-REVIEWED / LOG DATA / CHI 2018</span>
+                        <span class="evidence-tag documented">EMPIRICAL RESEARCH</span>
+                        <span class="technical-label">PEER-REVIEWED / LOG DATA / 2018</span>
                     </div>
 
                     <h3>3.8 million tasks, measured</h3>
@@ -1102,32 +1234,42 @@
 
                     <p>
                         Rather than asking workers, Hara and colleagues
-                        measured their activity. Across 2,676 Amazon
-                        Mechanical Turk workers, the median hourly wage
-                        was about $2. Ignoring unpaid work, such as
-                        searching for tasks and work that was rejected
-                        or not submitted, would raise the median to $3.18.
+                        measured their activity on Amazon Mechanical Turk.
+                        The median hourly wage was about $2. Ignoring unpaid
+                        work, such as searching for tasks and work that was
+                        rejected or not submitted, would raise the median
+                        to $3.18 <cite class="inline-cite">(Hara et al., 2018)</cite>.
                     </p>
 
                     <details class="methodology">
-                        <summary>Methodology &amp; limitations</summary>
+                        <summary>Methodology, sample &amp; limitations</summary>
                         <p>
-                            <strong>Method:</strong> task-level records from
-                            an opt-in browser plugin used by workers between
-                            September 2014 and January 2017.
+                            <strong>Authors:</strong> Kotaro Hara, Abi Adams,
+                            Kristy Milland, Saiph Savage, Chris Callison-Burch,
+                            and Jeffrey P. Bigham; CHI 2018.
                         </p>
                         <p>
-                            <strong>Limitations:</strong> the authors note
-                            the sample may be biased, since experienced
-                            workers may not have used the plugin, and that
-                            recorded work intervals may not equal active
-                            working time. The study covers one platform,
-                            and many tasks were not AI-related.
+                            <strong>Method &amp; sample:</strong> task-level
+                            records of 2,676 workers from an opt-in browser
+                            plugin, September 2014 to January 2017.
+                        </p>
+                        <p>
+                            <strong>Limitations:</strong> the authors note the
+                            sample may be biased, since experienced workers
+                            may not have used the plugin, and recorded work
+                            intervals may not equal active working time. One
+                            platform; many tasks were not AI-related.
                         </p>
                     </details>
 
+                    <p class="thesis-link">
+                        <span>SUPPORTS ARGUMENT 02</span>
+                        Measured directly, the work behind “automated”
+                        crowdsourcing paid far below the US minimum wage.
+                    </p>
+
                     <a class="source-link"
-                       href="https://arxiv.org/abs/1712.05796"
+                       href="https://doi.org/10.1145/3173574.3174023"
                        target="_blank"
                        rel="noopener noreferrer">
                         Read the paper ↗<span class="sr-only"> (opens in a new tab)</span>
@@ -1135,39 +1277,93 @@
 
                 </article>
 
-                <!-- GRAY & SURI -->
-
-                <article class="glass-card research-card">
-
-                    <div class="card-tags">
-                        <span class="evidence-tag conceptual">FRAMING</span>
-                        <span class="technical-label">BOOK / 2019</span>
-                    </div>
-
-                    <h3>Naming "ghost work"</h3>
-
-                    <p>
-                        Anthropologist Mary L. Gray and computer scientist
-                        Siddharth Suri use the term <em>ghost work</em> for
-                        on-demand, task-based human labor that keeps apps
-                        and AI systems running but is hidden from the
-                        people who use them.
-                    </p>
-
-                    <p>
-                        This project uses the term as a lens, not as a
-                        source of statistics.
-                    </p>
-
-                    <p class="disclaimer">
-                        Gray, M. L., &amp; Suri, S. (2019). <em>Ghost Work:
-                        How to Stop Silicon Valley from Building a New
-                        Global Underclass.</em> Houghton Mifflin Harcourt.
-                    </p>
-
-                </article>
-
             </div>
+
+            <!-- FAIRWORK CHART -->
+
+            <figure class="panel chart fairwork-chart" aria-labelledby="fairwork-chart-title">
+
+                <figcaption>
+                    <p class="technical-label">FAIRWORK / EMPIRICAL EVIDENCE / 2023</p>
+                    <h3 id="fairwork-chart-title">How fair are digital labor platforms?</h3>
+                    <p>
+                        Number of platforms in each score range, out of 15
+                        rated. Each platform appears in exactly one range.
+                    </p>
+                </figcaption>
+
+                <div class="fairwork-stats">
+                    <div>
+                        <span>PLATFORMS EVALUATED</span>
+                        <strong>15</strong>
+                    </div>
+                    <div>
+                        <span>SCORING 3/10 OR BELOW</span>
+                        <strong class="amber-text">80%</strong>
+                    </div>
+                </div>
+
+                <ul class="bar-chart">
+                    <li style="--value: 3">
+                        <span class="bar-label">Scored 5/10 (highest score given)</span>
+                        <span class="bar-track"><span class="bar-fill"></span></span>
+                        <span class="bar-value">3</span>
+                    </li>
+                    <li style="--value: 8" class="bar-alert">
+                        <span class="bar-label">Scored 1–3/10</span>
+                        <span class="bar-track"><span class="bar-fill"></span></span>
+                        <span class="bar-value">8</span>
+                    </li>
+                    <li style="--value: 4" class="bar-alert">
+                        <span class="bar-label">Scored 0/10</span>
+                        <span class="bar-track"><span class="bar-fill"></span></span>
+                        <span class="bar-value">4</span>
+                    </li>
+                </ul>
+
+                <details class="methodology">
+                    <summary>See all 15 platform scores</summary>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Fairwork platform scores table">
+                        <table class="score-table">
+                            <caption class="sr-only">Fairwork Cloudwork Scores 2023 by platform</caption>
+                            <thead>
+                                <tr><th scope="col">Platform</th><th scope="col">Score</th><th scope="col">Microwork (AI data services)?</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">ComeUp</th><td>5/10</td><td>No</td></tr>
+                                <tr><th scope="row">Prolific</th><td>5/10</td><td>No</td></tr>
+                                <tr><th scope="row">Terawork</th><td>5/10</td><td>No</td></tr>
+                                <tr><th scope="row">Appen</th><td>3/10</td><td>Yes</td></tr>
+                                <tr><th scope="row">SoyFreelancer</th><td>2/10</td><td>No</td></tr>
+                                <tr><th scope="row">Upwork</th><td>2/10</td><td>No</td></tr>
+                                <tr><th scope="row">Clickworker</th><td>1/10</td><td>Yes</td></tr>
+                                <tr><th scope="row">Elharefa</th><td>1/10</td><td>No</td></tr>
+                                <tr><th scope="row">Fiverr</th><td>1/10</td><td>No</td></tr>
+                                <tr><th scope="row">PeoplePerHour</th><td>1/10</td><td>No</td></tr>
+                                <tr><th scope="row">Scale/Remotasks</th><td>1/10</td><td>Yes</td></tr>
+                                <tr><th scope="row">Freelancer</th><td>0/10</td><td>No</td></tr>
+                                <tr><th scope="row">Microworkers</th><td>0/10</td><td>Yes</td></tr>
+                                <tr><th scope="row">MTurk</th><td>0/10</td><td>Yes</td></tr>
+                                <tr><th scope="row">Workana</th><td>0/10</td><td>No</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>
+                        “Microwork” marks the five platforms the report
+                        names as microwork platforms serving AI companies.
+                        Prolific focuses on academic research tasks; the
+                        other platforms are mainly freelance marketplaces.
+                    </p>
+                </details>
+
+                <p class="disclaimer">
+                    Source: Fairwork (2023), scorecard, p. 16. Score ranges
+                    are derived from the published scores. Scores reflect
+                    evidenced compliance with fair-work thresholds, not
+                    individual worker satisfaction.
+                </p>
+
+            </figure>
 
             <!-- COMPARATIVE VISUALIZATIONS -->
 
@@ -1176,7 +1372,7 @@
                 <figure class="panel chart" aria-labelledby="region-chart-title">
 
                     <figcaption>
-                        <p class="technical-label">ILO 2018 / SAME SURVEY, SAME MEASURE</p>
+                        <p class="technical-label">ILO 2017 SURVEY / SAME SURVEY, SAME MEASURE</p>
                         <h3 id="region-chart-title">Where you live changes what you earn</h3>
                         <p>
                             Average hourly earnings of microtask workers,
@@ -1208,10 +1404,11 @@
                     </ul>
 
                     <p class="disclaimer">
-                        Source: Berg et al., ILO (2018), executive summary.
-                        Latin America and the Caribbean is omitted because
-                        the summary does not report its figure. Earnings are
-                        not adjusted for local living costs.
+                        Source: Berg et al., ILO (2018), executive summary:
+                        3,500 workers in 75 countries on five microtask
+                        platforms. Latin America and the Caribbean is omitted
+                        because the summary does not report its figure.
+                        Not adjusted for local living costs.
                     </p>
 
                 </figure>
@@ -1228,23 +1425,23 @@
                     </figcaption>
 
                     <div class="pair">
-                        <p class="pair-title">ILO survey, 2017 (average)</p>
+                        <p class="pair-title">ILO, microtask platforms, 2017 survey (average)</p>
                         <ul class="bar-chart">
-                            <li style="--value: 4.43">
+                            <li style="--value: 4.4">
                                 <span class="bar-label">Paid time only</span>
                                 <span class="bar-track"><span class="bar-fill"></span></span>
-                                <span class="bar-value">$4.43</span>
+                                <span class="bar-value">$4.40</span>
                             </li>
-                            <li style="--value: 3.31" class="bar-alert">
+                            <li style="--value: 3.3" class="bar-alert">
                                 <span class="bar-label">Including unpaid</span>
                                 <span class="bar-track"><span class="bar-fill"></span></span>
-                                <span class="bar-value">$3.31</span>
+                                <span class="bar-value">$3.30</span>
                             </li>
                         </ul>
                     </div>
 
                     <div class="pair">
-                        <p class="pair-title">Hara et al., 2014–2017 (median)</p>
+                        <p class="pair-title">Hara et al., Mechanical Turk, 2014–2017 (median)</p>
                         <ul class="bar-chart">
                             <li style="--value: 3.18">
                                 <span class="bar-label">Ignoring unpaid</span>
@@ -1260,13 +1457,76 @@
                     </div>
 
                     <p class="disclaimer">
-                        Both studies found that unpaid time substantially
-                        lowers real earnings. Their dollar values are not
-                        comparable because they measured different
-                        platforms, periods, and statistics (mean vs. median).
+                        Sources: ILO (2021), section 4.2; Hara et al. (2018).
+                        Both found that unpaid time substantially lowers real
+                        earnings. Their dollar values are not comparable:
+                        different platforms, periods, and statistics (mean
+                        vs. median).
                     </p>
 
                 </figure>
+
+            </div>
+
+            <!-- TERMINOLOGY -->
+
+            <div class="panel terms" aria-labelledby="terms-title">
+
+                <p class="technical-label">TERMINOLOGY</p>
+
+                <h3 id="terms-title">These words are not interchangeable.</h3>
+
+                <dl class="terms-grid">
+
+                    <div>
+                        <dt>AI data work</dt>
+                        <dd>
+                            An umbrella term for the labor involved in AI
+                            production, from data preparation to model
+                            evaluation. Muldoon and colleagues argue that
+                            older labels “obscure important differences” in
+                            how this labor is organized
+                            <cite class="inline-cite">(Muldoon et al., 2024)</cite>.
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt>Cloudwork</dt>
+                        <dd>
+                            Platform work that can be done from anywhere with
+                            an internet connection, usually paid per task
+                            <cite class="inline-cite">(Fairwork, 2023)</cite>.
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt>Microwork</dt>
+                        <dd>
+                            A kind of cloudwork made of very short tasks, such
+                            as data labeling or image categorization, that take
+                            seconds or minutes. It contrasts with longer,
+                            specialist freelance work <cite class="inline-cite">(Fairwork, 2023)</cite>.
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt>Ghost work</dt>
+                        <dd>
+                            Gray and Suri's term emphasizing that on-demand
+                            human labor behind apps and AI is hidden from the
+                            people who benefit from it
+                            <cite class="inline-cite">(Gray &amp; Suri, 2019)</cite>.
+                        </dd>
+                    </div>
+
+                </dl>
+
+                <p class="disclaimer">
+                    The Sama workers in the TIME investigation were employees
+                    of an outsourcing company, not platform microworkers.
+                    Different arrangements carry different pay, protections,
+                    and risks.
+                </p>
 
             </div>
 
@@ -1278,14 +1538,13 @@
 
                 <p>
                     The TIME investigation documents one contract in Kenya.
-                    The ILO survey and the Mechanical Turk study describe
-                    crowdwork platforms from 2014 to 2017. None of them
-                    establishes what every AI worker earns or experiences
-                    today. Conditions differ across companies, contractors,
-                    countries, contracts, and tasks, and the generative-AI
-                    supply chain has changed since these data were collected.
-                    Together, the sources show a consistent pattern of
-                    low, partly invisible pay, which is the claim this
+                    Fairwork rates 15 platforms, most of them general
+                    freelancing sites. The ILO surveys cover the whole
+                    platform economy, and the Mechanical Turk study covers
+                    one platform from 2014 to 2017. None of them establishes
+                    what every AI worker earns or experiences today. Together
+                    they show a consistent pattern of low, partly invisible
+                    pay and limited worker power, which is the claim this
                     project makes, not a universal wage.
                 </p>
 
@@ -1301,21 +1560,78 @@
 
             <h2 id="voices-title">The Voices Behind the Machine.</h2>
 
-            <p class="section-intro">
-                Data workers are not only subjects of research. Many are
-                researchers, organizers, and experts on their own work.
-                Every quotation below is taken from a published source and
-                linked. Names appear only where the workers published
-                under their own names.
+            <p class="section-intro voices-subtitle">
+                Behind every labeled dataset and evaluated response are
+                people whose experiences rarely appear in the interface.
+            </p>
+
+            <p class="voices-note">
+                Many data workers are researchers, organizers, and experts
+                on their own work. Quotations are copied from the linked
+                sources; summaries are labeled as summaries. Anonymous and
+                pseudonymous workers remain so.
             </p>
 
             <div class="voices-grid">
 
+                <!-- Fasica Berhane Gebrekidan (course reading) -->
+                <article class="voice-card featured-voice">
+
+                    <p class="voice-meta">
+                        <span class="evidence-tag documented">WORKER-AUTHORED</span>
+                        FASICA BERHANE GEBREKIDAN / FORMER CONTENT MODERATOR / NAIROBI / 2025
+                    </p>
+
+                    <blockquote>
+                        <p>“exploitation masquerades as opportunity.”</p>
+                    </blockquote>
+
+                    <p class="voice-source">
+                        From “The Algorithm’s Ghost Workers and the Illusion of
+                        Opportunity,” <cite>Bot Populi</cite> (2025) · IST 343
+                        course reading, Oct. 22
+                    </p>
+
+                    <details>
+                        <summary>Context and what this reveals</summary>
+                        <p>
+                            According to her published biography, Berhane
+                            Gebrekidan worked for two years as a content
+                            moderator for Meta/Facebook through Sama in Nairobi,
+                            until she was laid off for attempting to form a
+                            data workers’ union. She has also worked as a
+                            co-researcher with the Distributed AI Research
+                            Institute.
+                        </p>
+                        <p>
+                            She writes that “Safe data work demands better pay,
+                            better working conditions, and a safe, supportive
+                            environment.” Her testimony connects directly to
+                            the thesis: the opportunity offered by AI work can
+                            hide its costs, and workers who speak up can be
+                            silenced.
+                        </p>
+                        <p class="disclaimer">
+                            Context: a first-person testimony and advocacy
+                            piece. It reflects her experience and argument.
+                        </p>
+                    </details>
+
+                    <a class="source-link"
+                       href="https://botpopuli.net/the-algorithms-ghost-workers-and-the-illusion-of-opportunity/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Source ↗<span class="sr-only"> Bot Populi article by Fasica Berhane Gebrekidan (opens in a new tab)</span>
+                    </a>
+
+                </article>
+
+                <!-- Anonymous TIME worker -->
                 <article class="voice-card">
 
                     <p class="voice-meta">
-                        <span class="evidence-tag documented">DOCUMENTED</span>
-                        ANONYMOUS / TEXT LABELER / NAIROBI, KENYA
+                        <span class="evidence-tag documented">INVESTIGATIVE REPORTING</span>
+                        ANONYMOUS / TEXT LABELER / NAIROBI, KENYA / 2023
                     </p>
 
                     <blockquote>
@@ -1327,20 +1643,19 @@
                     </p>
 
                     <details>
-                        <summary>What this reveals</summary>
+                        <summary>Context and what this reveals</summary>
                         <p>
                             When Sama told workers it was ending the project
                             to avoid exposing them to harmful content, this
                             worker described weighing that harm against
-                            supporting a family. Workers make reasoned
-                            choices under constrained options. Decisions
-                            made <em>about</em> them, without them, can cost
-                            them income even when presented as protection.
+                            supporting a family. Workers make reasoned choices
+                            under constrained options. Decisions made
+                            <em>about</em> them, without them, can cost them
+                            income even when presented as protection.
                         </p>
                         <p class="disclaimer">
                             Context: TIME withheld the worker's name, and the
                             quotation comes through a journalist's reporting.
-                            It reflects one person's account.
                         </p>
                     </details>
 
@@ -1353,11 +1668,102 @@
 
                 </article>
 
+                <!-- Fairwork UK microworker -->
                 <article class="voice-card">
 
                     <p class="voice-meta">
-                        <span class="evidence-tag documented">DOCUMENTED</span>
-                        ROUKAYA AL-HAMMADA / ANNOTATION TEAM LEAD / LEBANON
+                        <span class="evidence-tag documented">EMPIRICAL RESEARCH</span>
+                        ANONYMOUS / MICROWORKER / UNITED KINGDOM / 2023
+                    </p>
+
+                    <blockquote>
+                        <p>“the majority of the time, the tasks are very poorly paid for my time and effort.”</p>
+                    </blockquote>
+
+                    <p class="voice-source">
+                        Survey respondent quoted in Fairwork,
+                        <cite>Cloudwork Ratings 2023</cite>
+                    </p>
+
+                    <details>
+                        <summary>Context and what this reveals</summary>
+                        <p>
+                            The same worker said they like completing tasks
+                            “that pay well for my responses and time.” The
+                            comment appears where Fairwork reports that surveyed
+                            microworkers averaged about $2.15 per hour. It
+                            shows a worker judging the value of their own
+                            effort, not simply accepting the platform's price.
+                        </p>
+                        <p class="disclaimer">
+                            Context: one survey comment, unnamed in the report.
+                        </p>
+                    </details>
+
+                    <a class="source-link"
+                       href="https://fairwork.oii.ox.ac.uk/en/fw/publications/fairwork-cloudwork-ratings-2023-work-in-the-planetary-labour-market/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Source ↗<span class="sr-only"> Fairwork Cloudwork Ratings 2023 (opens in a new tab)</span>
+                    </a>
+
+                </article>
+
+                <!-- Fairwork Amanda* (summary) -->
+                <article class="voice-card">
+
+                    <p class="voice-meta">
+                        <span class="evidence-tag documented">EMPIRICAL RESEARCH</span>
+                        “AMANDA” (PSEUDONYM) / MICROWORKER, MECHANICAL TURK / BRAZIL / 2023
+                    </p>
+
+                    <blockquote class="paraphrase">
+                        <p>Most work is closed to Brazil, and she has concrete ideas for fixing the platform.</p>
+                    </blockquote>
+
+                    <p class="voice-source">
+                        <strong>Paraphrase</strong> of Fairwork's interview
+                        summary, <cite>Cloudwork Ratings 2023</cite>
+                    </p>
+
+                    <details>
+                        <summary>Context and what this reveals</summary>
+                        <p>
+                            Fairwork's summary describes a 26-year-old with
+                            nursing training who began working on Mechanical
+                            Turk in 2019 after struggling to find work in her
+                            field. She objects that much of the work is
+                            unavailable to workers in Brazil, and proposes
+                            specific changes: new tasks for South American
+                            countries, better tools, removing an opaque
+                            qualification requirement, and higher pay for
+                            complex tasks. She speaks as
+                            an expert user with a plan, not only as someone
+                            affected.
+                        </p>
+                        <p class="disclaimer">
+                            Context: Fairwork states that its worker stories
+                            are summaries of interviewees' words and that names
+                            and personal details were changed. This card
+                            therefore paraphrases rather than quotes.
+                        </p>
+                    </details>
+
+                    <a class="source-link"
+                       href="https://fairwork.oii.ox.ac.uk/en/fw/publications/fairwork-cloudwork-ratings-2023-work-in-the-planetary-labour-market/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Source ↗<span class="sr-only"> Fairwork Cloudwork Ratings 2023 (opens in a new tab)</span>
+                    </a>
+
+                </article>
+
+                <!-- Roukaya -->
+                <article class="voice-card">
+
+                    <p class="voice-meta">
+                        <span class="evidence-tag documented">WORKER-AUTHORED</span>
+                        ROUKAYA AL-HAMMADA / ANNOTATION TEAM LEAD / LEBANON / 2024
                     </p>
 
                     <blockquote>
@@ -1369,7 +1775,7 @@
                     </p>
 
                     <details>
-                        <summary>What this reveals</summary>
+                        <summary>Context and what this reveals</summary>
                         <p>
                             Al-Hammada, a Syrian refugee in Lebanon, leads a
                             data annotation team at the social enterprise
@@ -1381,10 +1787,9 @@
                             shape who does this work.
                         </p>
                         <p class="disclaimer">
-                            Context: one team at one organization. The
-                            project worked with data workers who were already
-                            organized, so these perspectives may differ from
-                            those of unorganized workers.
+                            Context: one team at one organization. The project
+                            worked with data workers who were already
+                            organized.
                         </p>
                     </details>
 
@@ -1397,57 +1802,12 @@
 
                 </article>
 
+                <!-- Sakine -->
                 <article class="voice-card">
 
                     <p class="voice-meta">
-                        <span class="evidence-tag documented">DOCUMENTED</span>
-                        MOPHAT OKINYI / FORMER DATA WORKER &amp; ORGANIZER / KENYA
-                    </p>
-
-                    <blockquote>
-                        <p>“These workers aren’t giving up without a fight.”</p>
-                    </blockquote>
-
-                    <p class="voice-source">
-                        From “Impact of Remotasks’ Closure on Kenyan Workers,”
-                        Data Workers' Inquiry (2024)
-                    </p>
-
-                    <details>
-                        <summary>What this reveals</summary>
-                        <p>
-                            Okinyi previously worked as a content moderator
-                            and data labeler at Sama and founded Techworker
-                            Community Africa. His report, based on interviews
-                            with affected workers, documents what happened
-                            when the platform Remotasks closed its Kenyan
-                            operations in 2024. It presents workers as
-                            organizers making demands, not only as people
-                            harmed by platforms.
-                        </p>
-                        <p class="disclaimer">
-                            Context: written by an organizer advocating for
-                            the workers he interviewed. Its perspective is
-                            explicit, which is a strength for understanding
-                            worker demands and a reason to read it alongside
-                            other sources.
-                        </p>
-                    </details>
-
-                    <a class="source-link"
-                       href="https://data-workers.org/mophat/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Source ↗<span class="sr-only"> Data Workers' Inquiry report by Mophat Okinyi (opens in a new tab)</span>
-                    </a>
-
-                </article>
-
-                <article class="voice-card">
-
-                    <p class="voice-meta">
-                        <span class="evidence-tag documented">DOCUMENTED</span>
-                        SAKINE MOHAMADI BOZORG / CONTENT MODERATOR / BERLIN, GERMANY
+                        <span class="evidence-tag documented">WORKER-AUTHORED</span>
+                        SAKINE MOHAMADI BOZORG / CONTENT MODERATOR / BERLIN, GERMANY / 2024
                     </p>
 
                     <blockquote>
@@ -1459,19 +1819,19 @@
                     </p>
 
                     <details>
-                        <summary>What this reveals</summary>
+                        <summary>Context and what this reveals</summary>
                         <p>
-                            Mohamadi Bozorg, a content moderator in Berlin
-                            since 2019 and an independent researcher, argues
-                            that non-disclosure agreements silence workers.
-                            Invisibility is not only a side effect; contracts
-                            can actively prevent workers from describing
-                            their own labor. Her essay also shows this work
-                            is not confined to the Global South.
+                            Mohamadi Bozorg, a content moderator in Berlin since
+                            2019 and an independent researcher, argues that
+                            non-disclosure agreements silence workers.
+                            Invisibility is not only a side effect: contracts
+                            can actively prevent workers from describing their
+                            own labor. Her essay also shows this work is not
+                            confined to the Global South.
                         </p>
                         <p class="disclaimer">
-                            Context: a first-person essay rather than a
-                            survey. The outsourcing companies are not named.
+                            Context: a first-person essay. The outsourcing
+                            companies are not named.
                         </p>
                     </details>
 
@@ -1490,8 +1850,8 @@
                 <summary>About the Data Workers' Inquiry</summary>
                 <p>
                     The Data Workers' Inquiry is a participatory research
-                    project from the Distributed AI Research Institute
-                    (DAIR) and the Weizenbaum Institute. Data workers act as
+                    project from the Distributed AI Research Institute (DAIR)
+                    and the Weizenbaum Institute. Data workers act as
                     “community researchers,” develop their own research
                     questions, and are paid for their research time. The
                     project selected workers who were already organized in
@@ -1506,13 +1866,14 @@
             </details>
 
             <div class="insight">
-                <p class="eyebrow">WHY THIS MATTERS</p>
+                <p class="eyebrow">ARGUMENT 03 / LISTENING TO WORKERS</p>
                 <p>
-                    Making labor visible should not mean turning workers
-                    into images of suffering. These voices show expertise,
-                    research, organizing, and clear demands. Accountability
-                    starts with listening to the people who already know
-                    how these systems are built.
+                    Making labor visible should not mean turning workers into
+                    images of suffering. These voices show expertise,
+                    research, organizing, and clear demands. Responsible AI
+                    starts with listening to the people who already know how
+                    these systems are built. This site cannot reproduce their
+                    lived experience; it can point you to their own words.
                 </p>
             </div>
 
@@ -1551,9 +1912,11 @@
                     <p>
                         <strong>Definition.</strong> Fauxtomation describes
                         technology presented as automated when it actually
-                        relies on human labor that is hidden or undervalued.
-                        The illusion makes machines appear more capable and
-                        independent than they are. Course examples include
+                        relies on human labor that is hidden, reorganized, or
+                        undervalued. Taylor warns that “We mistake fauxtomation
+                        for the real thing, reinforcing the illusion that
+                        machines are smarter than they really are.” Course
+                        examples include
                         the eighteenth-century “Mechanical Turk” chess
                         automaton, which concealed a human player; Amazon
                         Mechanical Turk; and self-checkout kiosks, which
@@ -1565,7 +1928,10 @@
                         marketed as autonomous, while annotation, evaluation,
                         and moderation are done by people who rarely appear
                         in the story. Amazon Mechanical Turk, one of Taylor's
-                        examples, is the platform Hara et al. measured.
+                        examples, is the platform Hara et al. measured, and
+                        it scored 0/10 in Fairwork's 2023 ratings. Fairwork
+                        itself notes that depersonalized platform work supports
+                        “the illusion that tasks are completed automatically.”
                     </p>
 
                     <div class="application">
@@ -1582,6 +1948,12 @@
                     <p class="citation">
                         Taylor, A. (2018). The automation charade.
                         <em>Logic</em>, (5).
+                    </p>
+
+                    <p class="disclaimer">
+                        Limitation: Taylor's essay discusses automation and
+                        labor broadly; applying it to AI data work is this
+                        project's analysis.
                     </p>
 
                 </article>
@@ -1677,6 +2049,11 @@
                         <em>Data Feminism</em>. MIT Press. Ch. 4.
                     </p>
 
+                    <p class="disclaimer">
+                        Extension: the chapter does not study AI annotation;
+                        the connection to labeling tasks is this project's.
+                    </p>
+
                 </article>
 
                 <article class="glass-card concept-card">
@@ -1715,6 +2092,11 @@
                         <em>Data Feminism</em>. MIT Press. Ch. 3.
                     </p>
 
+                    <p class="disclaimer">
+                        Extension: the site applies the idea to its own
+                        evidence choices, not to a specific AI system.
+                    </p>
+
                 </article>
 
                 <article class="glass-card concept-card">
@@ -1750,6 +2132,12 @@
                     <p class="citation">
                         Bender, E. M., &amp; Hanna, A. (2025).
                         <em>The AI Con</em>. Harper. Chs. 1–2.
+                    </p>
+
+                    <p class="disclaimer">
+                        The “marketing term” framing follows the course
+                        syllabus description of these chapters; check the
+                        wording against your copy of the book.
                     </p>
 
                 </article>
@@ -1795,9 +2183,9 @@
                     <h3>Whose voices are here, and whose are missing</h3>
 
                     <p>
-                        Represented: workers quoted by journalists, worker
-                        researchers in the Data Workers' Inquiry, and survey
-                        respondents. Missing: workers bound by non-disclosure
+                        Represented: a worker quoted by a journalist,
+                        worker-authors (including a course reading), survey
+                        respondents, and interview summaries from Fairwork. Missing: workers bound by non-disclosure
                         agreements, workers who are not organized, workers
                         who do not write in English, and anyone I could not
                         reach. This project contains no original interviews.
@@ -1811,8 +2199,11 @@
 
                     <p>
                         The evidence concentrates on Kenya, the United
-                        States, Lebanon, Germany, and global crowdwork
-                        platforms. Conditions vary between AI companies,
+                        States, Brazil, the United Kingdom, Lebanon, Germany,
+                        and global crowdwork platforms. Large parts of the
+                        AI supply chain, including workers in South and
+                        Southeast Asia and in-house teams at AI companies,
+                        are barely represented here. Conditions vary between AI companies,
                         outsourcing contractors, platforms, countries, and
                         contract types. Employees of a vendor and
                         self-employed platform workers have very different
@@ -1881,7 +2272,7 @@
 
                 <h3>What kind of claim is each part of this site?</h3>
 
-                <div class="table-wrap">
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Evidence ledger table">
                     <table>
                         <caption class="sr-only">Evidence type for each feature of the website</caption>
                         <thead>
@@ -2026,7 +2417,7 @@
 
             <div class="quote-panel">
 
-                <p class="eyebrow">REALISTIC IMPACT</p>
+                <p class="eyebrow">ARGUMENT 03 / REALISTIC IMPACT</p>
 
                 <h3>Awareness is a first step, not a solution.</h3>
 
@@ -2053,29 +2444,34 @@
 
             <div class="panel references">
 
-                <h3>Course readings</h3>
+                <h3>1. Assigned course readings</h3>
 
                 <p>
-                    Taylor, A. (2018).
-                    The automation charade. <em>Logic</em>, (5).
-                    <a href="https://logicmag.io/failure/the-automation-charade/"
+                    Ajunwa, I. (2023). <em>The quantified worker: Law and
+                    technology in the modern workplace.</em> Cambridge
+                    University Press. Chapter 9: Wearable tech: The
+                    quantified self at work.
+                </p>
+
+                <p>
+                    Bender, E. M., &amp; Hanna, A. (2025). <em>The AI con:
+                    How to fight Big Tech's hype and create the future we
+                    want.</em> Harper. Chapters 1 and 2.
+                </p>
+
+                <p>
+                    Berhane Gebrekidan, F. (2025, April 29). The algorithm's
+                    ghost workers and the illusion of opportunity.
+                    <em>Bot Populi.</em>
+                    <a href="https://botpopuli.net/the-algorithms-ghost-workers-and-the-illusion-of-opportunity/"
                        target="_blank" rel="noopener noreferrer">
                         Read article ↗<span class="sr-only"> (opens in a new tab)</span>
                     </a>
                 </p>
 
                 <p>
-                    Ajunwa, I. (2023).
-                    <em>The Quantified Worker: Law and Technology
-                    in the Modern Workplace.</em>
-                    Cambridge University Press.
-                    Chapter 9: Wearable Tech:
-                    The Quantified Self at Work.
-                </p>
-
-                <p>
                     D'Ignazio, C., &amp; Klein, L. F. (2020).
-                    <em>Data Feminism.</em> MIT Press.
+                    <em>Data feminism.</em> MIT Press.
                     Introduction and Chapters 3 and 4.
                     <a href="https://data-feminism.mitpress.mit.edu/"
                        target="_blank" rel="noopener noreferrer">
@@ -2084,20 +2480,21 @@
                 </p>
 
                 <p>
-                    Bender, E. M., &amp; Hanna, A. (2025).
-                    <em>The AI Con: How to Fight Big Tech's Hype
-                    and Create the Future We Want.</em>
-                    Harper. Chapters 1 and 2.
+                    Taylor, A. (2018, August 1). The automation charade.
+                    <em>Logic</em>, (5).
+                    <a href="https://logicmag.io/failure/the-automation-charade/"
+                       target="_blank" rel="noopener noreferrer">
+                        Read article ↗<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
                 </p>
 
-                <h3>External evidence</h3>
+                <h3>2. Empirical research</h3>
 
                 <p>
                     Berg, J., Furrer, M., Harmon, E., Rani, U., &amp;
-                    Silberman, M. S. (2018).
-                    <em>Digital labour platforms and the future of work:
-                    Towards decent work in the online world.</em>
-                    International Labour Organization.
+                    Silberman, M. S. (2018). <em>Digital labour platforms and
+                    the future of work: Towards decent work in the online
+                    world.</em> International Labour Organization.
                     <a href="https://www.ilo.org/publications/digital-labour-platforms-and-future-work-towards-decent-work-online-world"
                        target="_blank" rel="noopener noreferrer">
                         Read report ↗<span class="sr-only"> (opens in a new tab)</span>
@@ -2105,29 +2502,88 @@
                 </p>
 
                 <p>
-                    Gray, M. L., &amp; Suri, S. (2019).
-                    <em>Ghost work: How to stop Silicon Valley from
-                    building a new global underclass.</em>
-                    Houghton Mifflin Harcourt.
-                </p>
-
-                <p>
-                    Hara, K., Adams, A., Milland, K., Savage, S.,
-                    Callison-Burch, C., &amp; Bigham, J. P. (2018).
-                    A data-driven analysis of workers' earnings on Amazon
-                    Mechanical Turk. In <em>Proceedings of the 2018 CHI
-                    Conference on Human Factors in Computing Systems.</em>
-                    ACM. https://doi.org/10.1145/3173574.3174023
-                    <a href="https://arxiv.org/abs/1712.05796"
+                    Fairwork. (2023). <em>Work in the planetary labour market:
+                    Fairwork cloudwork ratings 2023.</em> Fairwork, University
+                    of Oxford.
+                    <a href="https://fairwork.oii.ox.ac.uk/en/fw/publications/fairwork-cloudwork-ratings-2023-work-in-the-planetary-labour-market/"
                        target="_blank" rel="noopener noreferrer">
-                        Read preprint ↗<span class="sr-only"> (opens in a new tab)</span>
+                        Publication page ↗<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    <a href="https://fairwork.oii.ox.ac.uk/wp-content/uploads/sites/11/2023/07/Fairwork-Cloudwork-Ratings-2022-EN-accessible-version-v10.pdf"
+                       target="_blank" rel="noopener noreferrer">
+                        Full report (PDF) ↗<span class="sr-only"> (opens in a new tab)</span>
                     </a>
                 </p>
 
                 <p>
-                    Al-Hammada, R. (2024). “If I had another job, I would
-                    not accept data annotation tasks”: How Syrian refugees
-                    in Lebanon train AI. <em>Data Workers' Inquiry.</em>
+                    Gray, M. L., &amp; Suri, S. (2019). <em>Ghost work: How to
+                    stop Silicon Valley from building a new global
+                    underclass.</em> Houghton Mifflin Harcourt.
+                </p>
+
+                <p>
+                    Hara, K., Adams, A., Milland, K., Savage, S.,
+                    Callison-Burch, C., &amp; Bigham, J. P. (2018). A
+                    data-driven analysis of workers' earnings on Amazon
+                    Mechanical Turk. In <em>Proceedings of the 2018 CHI
+                    Conference on Human Factors in Computing Systems.</em>
+                    ACM.
+                    <a href="https://doi.org/10.1145/3173574.3174023"
+                       target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1145/3173574.3174023<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    (open preprint:
+                    <a href="https://arxiv.org/abs/1712.05796"
+                       target="_blank" rel="noopener noreferrer">arXiv<span class="sr-only"> (opens in a new tab)</span></a>)
+                </p>
+
+                <p>
+                    International Labour Organization. (2021). <em>World
+                    employment and social outlook 2021: The role of digital
+                    labour platforms in transforming the world of work.</em>
+                    International Labour Office.
+                    <a href="https://www.ilo.org/publications/flagship-reports/role-digital-labour-platforms-transforming-world-work"
+                       target="_blank" rel="noopener noreferrer">
+                        Read report ↗<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    Chapter also published as: Digital labour platforms and
+                    the redefinition of work: Opportunities and challenges for
+                    workers. <em>World Employment and Social Outlook</em>,
+                    2021(1), 133–194.
+                    <a href="https://doi.org/10.1002/wow3.170"
+                       target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1002/wow3.170<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                </p>
+
+                <p>
+                    Muldoon, J., Cant, C., Wu, B., &amp; Graham, M. (2024). A
+                    typology of artificial intelligence data work.
+                    <em>Big Data &amp; Society, 11</em>(1).
+                    <a href="https://doi.org/10.1177/20539517241232632"
+                       target="_blank" rel="noopener noreferrer">
+                        https://doi.org/10.1177/20539517241232632<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                </p>
+
+                <h3>3. Investigative journalism</h3>
+
+                <p>
+                    Perrigo, B. (2023, January 18). Exclusive: OpenAI used
+                    Kenyan workers on less than $2 per hour to make ChatGPT
+                    less toxic. <em>TIME.</em>
+                    <a href="https://time.com/6247678/openai-chatgpt-kenya-workers/"
+                       target="_blank" rel="noopener noreferrer">
+                        Read investigation ↗<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                </p>
+
+                <h3>4. Published worker perspectives</h3>
+
+                <p>
+                    Al-Hammada, R. (2024). “If I had another job, I would not
+                    accept data annotation tasks”: How Syrian refugees in
+                    Lebanon train AI. <em>Data Workers' Inquiry.</em>
                     <a href="https://data-workers.org/roukaya/"
                        target="_blank" rel="noopener noreferrer">
                         Read report ↗<span class="sr-only"> (opens in a new tab)</span>
@@ -2135,9 +2591,9 @@
                 </p>
 
                 <p>
-                    Mohamadi Bozorg, S. (2024). In the colony of blooded
-                    eyes: A trilogy on working conditions as a content
-                    moderator in Germany. <em>Data Workers' Inquiry.</em>
+                    Mohamadi Bozorg, S. (2024). In the colony of blooded eyes:
+                    A trilogy on working conditions as a content moderator in
+                    Germany. <em>Data Workers' Inquiry.</em>
                     <a href="https://data-workers.org/sakine/"
                        target="_blank" rel="noopener noreferrer">
                         Read essay ↗<span class="sr-only"> (opens in a new tab)</span>
@@ -2145,68 +2601,60 @@
                 </p>
 
                 <p>
-                    Okinyi, M. (2024). Impact of Remotasks' closure on
-                    Kenyan workers. <em>Data Workers' Inquiry.</em>
-                    <a href="https://data-workers.org/mophat/"
-                       target="_blank" rel="noopener noreferrer">
-                        Read report ↗<span class="sr-only"> (opens in a new tab)</span>
-                    </a>
+                    Also quoted in the Voices section: Berhane Gebrekidan
+                    (2025), listed under course readings; a TIME interviewee
+                    (Perrigo, 2023); and a survey respondent and an interview
+                    summary from Fairwork (2023).
                 </p>
 
-                <p>
-                    Perrigo, B. (2023, January 18).
-                    Exclusive: OpenAI used Kenyan workers
-                    on less than $2 per hour to make
-                    ChatGPT less toxic. <em>TIME.</em>
-                    <a href="https://time.com/6247678/openai-chatgpt-kenya-workers/"
-                       target="_blank" rel="noopener noreferrer">
-                        Read investigation ↗<span class="sr-only"> (opens in a new tab)</span>
-                    </a>
-                </p>
-
-                <h3>Data processing</h3>
+                <h3>5. Methodology and data processing</h3>
 
                 <p>
-                    The website combines course concepts, published
-                    research, investigative reporting, worker-authored
-                    reports, fictional annotation exercises, conceptual
-                    visualizations, and a hypothetical compensation model.
-                    Each is labeled by evidence type to avoid misleading
-                    comparisons.
+                    The website combines course concepts, published research,
+                    investigative reporting, worker-authored writing,
+                    fictional annotation exercises, conceptual visualizations,
+                    and a hypothetical compensation model. Each is labeled by
+                    evidence type to avoid misleading comparisons.
                 </p>
 
                 <p>
                     Figures were copied from the original publications
-                    without adjustment. The ILO regional chart uses four
-                    figures from one survey and one measure. The unpaid-time
-                    chart pairs two figures from within each study. Minutes
-                    per passage in the simulation context panel were
-                    calculated as 540 minutes divided by the passages per
-                    shift reported by TIME.
+                    without adjustment. The Fairwork chart groups the 15
+                    published platform scores into three non-overlapping
+                    ranges (5/10, 1–3/10, 0/10). The ILO regional chart uses
+                    four figures from one survey and one measure. The
+                    unpaid-time chart pairs two figures from within each
+                    study. Minutes per passage in the simulation context
+                    panel were calculated as 540 minutes divided by the
+                    passages per shift reported by TIME.
                 </p>
 
                 <h3>AI-use disclosure</h3>
 
                 <!-- APPROVAL NEEDED: Confirm every statement in this disclosure before submission. Check it against the assignment's AI citation requirements. -->
                 <p>
-                    ChatGPT (OpenAI) assisted with brainstorming, code
-                    debugging, and preliminary trial checks.
+                    Generative AI tools, including ChatGPT (OpenAI) and Claude
+                    Code (Anthropic), were used to assist with brainstorming,
+                    website development, code generation, debugging, design
+                    refinement, accessibility testing, and preliminary
+                    organization of academic content.
                 </p>
 
                 <p>
-                    Claude (Anthropic), used through Claude Code, assisted
-                    with website development and code generation, design
-                    and accessibility revisions, locating and summarizing
-                    research sources, organizing course concepts, and
-                    drafting text for the evidence, worker-voices, concepts,
-                    responsibility, and audience sections.
+                    Claude Code was also used to locate research sources,
+                    extract figures and short quotations from the original
+                    publications, and draft explanatory text for the evidence,
+                    worker-voices, course-concept, and responsibility
+                    sections.
                 </p>
 
                 <p>
-                    Gianluca Zurlo chose the topic, thesis, and design
-                    direction, decided which content to keep, and is
-                    responsible for the final interpretation and review of
-                    all content.
+                    The project was developed through an iterative process
+                    involving student direction and AI-assisted
+                    implementation. Gianluca Zurlo, the student author, is
+                    responsible for reviewing the evidence, evaluating
+                    academic interpretations, and approving the final
+                    artifact.
                 </p>
 
             </div>
