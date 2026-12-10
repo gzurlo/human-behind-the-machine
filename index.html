@@ -1,0 +1,1215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="An interactive data story exploring the invisible human workforce behind artificial intelligence.">
+
+    <title>The Human Behind the Machine</title>
+
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div id="scroll-progress"></div>
+
+    <nav class="navbar">
+        <a href="#home" class="logo">
+            HUMAN<span>/</span>MACHINE.
+        </a>
+
+        <div class="nav-links">
+            <a href="#experience">Experience</a>
+            <a href="#lifecycle">Lifecycle</a>
+            <a href="#labor">Labor</a>
+            <a href="#economics">Economics</a>
+            <a href="#research">Research</a>
+            <a href="#concepts">Concepts</a>
+            <a href="#about">About</a>
+        </div>
+
+        <span class="nav-status">
+            <span class="status-dot"></span>
+            INTERACTIVE EXHIBIT
+        </span>
+    </nav>
+
+    <main>
+
+        <!-- HOMEPAGE -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    001 / THE DIGITAL LABOR PROJECT
+                </p>
+
+                <h1>
+                    The Human<br>
+                    Behind the<br>
+                    <span class="gradient-text">Machine.</span>
+                </h1>
+
+                <p class="subtitle">
+                    The invisible workforce powering
+                    artificial intelligence.
+                </p>
+
+                <p class="intro">
+                    Behind seemingly autonomous technology
+                    are people whose labor helps make it possible.
+                    Explore the human decisions, working conditions,
+                    and inequalities that conventional AI interfaces
+                    rarely reveal.
+                </p>
+
+                <a href="#experience" class="primary-button">
+                    Enter the machine ↗
+                </a>
+
+                <p class="project-credit">
+                    GIANLUCA ZURLO / SYRACUSE UNIVERSITY / IST 343
+                </p>
+
+            </div>
+
+            <div class="neural-engine">
+
+                <div class="panel-header">
+                    <span>
+                        <span class="status-dot"></span>
+                        SYSTEM ACTIVE
+                    </span>
+                    <span>NEURAL ENGINE / 01</span>
+                </div>
+
+                <canvas id="neural-canvas"
+                        aria-label="Conceptual three-dimensional network illustrating human and technological interdependence">
+                </canvas>
+
+                <div class="engine-label">
+                    HUMAN INPUT — MACHINE OUTPUT
+                </div>
+
+                <div class="engine-controls">
+
+                    <button class="secondary-button"
+                            id="pause-network">
+                        Pause rotation
+                    </button>
+
+                    <button class="secondary-button"
+                            id="human-layer"
+                            aria-pressed="false">
+                        Reveal human layer
+                    </button>
+
+                </div>
+
+                <p class="disclaimer"
+                   id="network-description"
+                   aria-live="polite">
+                    Conceptual network visualization.
+                    Nodes do not represent measured worker counts.
+                </p>
+
+            </div>
+
+        </section>
+
+        <div class="system-strip">
+
+            <div>
+                <span>01 / INPUT</span>
+                <strong>Human Knowledge</strong>
+            </div>
+
+            <div>
+                <span>02 / PROCESS</span>
+                <strong>Human Decisions</strong>
+            </div>
+
+            <div>
+                <span>03 / SYSTEM</span>
+                <strong>Machine Learning</strong>
+            </div>
+
+            <div>
+                <span>04 / OUTPUT</span>
+                <strong>Artificial Intelligence</strong>
+            </div>
+
+        </div>
+
+        <!-- INTERACTIVE CHATBOT -->
+
+        <section class="section" id="experience">
+
+            <p class="eyebrow">01 / THE ILLUSION</p>
+
+            <h2>More than a machine.</h2>
+
+            <p class="section-intro">
+                AI interfaces make complex technological systems
+                appear effortless. What happens when we look
+                beyond the interface?
+            </p>
+
+            <div class="panel chat-container">
+
+                <div class="chat-header">
+
+                    <div class="machine-brand">
+                        <div class="machine-icon">M.</div>
+
+                        <div>
+                            <h3>MACHINE / 01</h3>
+                            <p class="disclaimer">
+                                Experimental Intelligence Interface
+                            </p>
+                        </div>
+                    </div>
+
+                    <span class="technical-label">
+                        <span class="status-dot"></span>
+                        ONLINE
+                    </span>
+
+                </div>
+
+                <p class="technical-label">
+                    SELECT A PROMPT
+                </p>
+
+                <div class="prompt-grid">
+
+                    <button class="prompt-option active"
+                            data-prompt="0"
+                            aria-pressed="true">
+                        How does AI learn? ↗
+                    </button>
+
+                    <button class="prompt-option"
+                            data-prompt="1"
+                            aria-pressed="false">
+                        Can AI think independently? ↗
+                    </button>
+
+                    <button class="prompt-option"
+                            data-prompt="2"
+                            aria-pressed="false">
+                        Who trains AI? ↗
+                    </button>
+
+                    <button class="prompt-option"
+                            data-prompt="3"
+                            aria-pressed="false">
+                        Is AI completely automated? ↗
+                    </button>
+
+                </div>
+
+                <div class="conversation">
+
+                    <div class="message user-message">
+                        <span class="technical-label">YOU</span>
+
+                        <p id="user-prompt">
+                            How does AI learn?
+                        </p>
+                    </div>
+
+                    <div class="message ai-message">
+
+                        <div class="panel-header">
+                            <span>MACHINE / RESPONSE</span>
+                            <span id="response-status">READY</span>
+                        </div>
+
+                        <p id="ai-response" aria-live="polite">
+                            AI systems learn patterns from training
+                            data. Human workers can help prepare
+                            that data and evaluate model behavior.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="metrics-grid">
+
+                    <div>
+                        <span>INTERFACE</span>
+                        <strong>Simulated</strong>
+                    </div>
+
+                    <div>
+                        <span>MODEL ACCESS</span>
+                        <strong>Offline</strong>
+                    </div>
+
+                    <div>
+                        <span>HUMAN LABOR</span>
+                        <strong id="visibility-status">Hidden</strong>
+                    </div>
+
+                </div>
+
+                <button class="primary-button full-width"
+                        id="reveal-button"
+                        aria-expanded="false"
+                        aria-controls="workforce">
+
+                    Inspect the human infrastructure ↗
+
+                </button>
+
+                <p class="disclaimer">
+                    Scripted educational simulation.
+                    No live AI model or personal data collection.
+                </p>
+
+            </div>
+
+            <div class="card-grid" id="workforce" hidden>
+
+                <article class="glass-card">
+                    <span class="card-number">01</span>
+                    <h3>Data Annotators</h3>
+                    <p>
+                        Organize and classify examples that
+                        can be used to develop AI systems.
+                    </p>
+                </article>
+
+                <article class="glass-card">
+                    <span class="card-number">02</span>
+                    <h3>Content Moderators</h3>
+                    <p>
+                        Review material that may include
+                        disturbing or harmful content.
+                    </p>
+                </article>
+
+                <article class="glass-card">
+                    <span class="card-number">03</span>
+                    <h3>Human Evaluators</h3>
+                    <p>
+                        Assess responses, identify errors,
+                        and provide feedback about model behavior.
+                    </p>
+                </article>
+
+                <article class="glass-card">
+                    <span class="card-number">04</span>
+                    <h3>Technical Teams</h3>
+                    <p>
+                        Design, train, test, and maintain
+                        computational systems.
+                    </p>
+                </article>
+
+                <p class="disclaimer wide">
+                    These roles illustrate possible contributions
+                    to AI development, not a live trace of the
+                    chatbot response above.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- TIME-BASED AI LIFECYCLE -->
+
+        <section class="section" id="lifecycle">
+
+            <p class="eyebrow">02 / THE INFRASTRUCTURE</p>
+
+            <h2>Intelligence takes work.</h2>
+
+            <p class="section-intro">
+                Move through a simplified AI development lifecycle
+                to explore where human decisions enter the system.
+            </p>
+
+            <div class="panel lifecycle-panel">
+
+                <div class="panel-header">
+                    <span>SYSTEM LIFECYCLE</span>
+                    <span id="stage-counter">01 / 04</span>
+                </div>
+
+                <canvas id="lifecycle-canvas"
+                        aria-label="Conceptual visualization of four AI development stages">
+                </canvas>
+
+                <label for="lifecycle-slider"
+                       class="technical-label">
+                    EXPLORE DEVELOPMENT STAGES
+                </label>
+
+                <input type="range"
+                       id="lifecycle-slider"
+                       min="0"
+                       max="3"
+                       step="1"
+                       value="0">
+
+                <div class="stage-buttons">
+
+                    <button data-stage="0" class="active"
+                            aria-pressed="true">
+                        01 / Data
+                    </button>
+
+                    <button data-stage="1"
+                            aria-pressed="false">
+                        02 / Training
+                    </button>
+
+                    <button data-stage="2"
+                            aria-pressed="false">
+                        03 / Evaluation
+                    </button>
+
+                    <button data-stage="3"
+                            aria-pressed="false">
+                        04 / Deployment
+                    </button>
+
+                </div>
+
+                <div class="stage-description" aria-live="polite">
+
+                    <p class="eyebrow" id="stage-role">
+                        HUMAN CONTRIBUTION / DATA ANNOTATION
+                    </p>
+
+                    <h3 id="stage-title">Data Preparation</h3>
+
+                    <p id="stage-text">
+                        People select, organize, clean, and label
+                        examples that may be used to train AI.
+                    </p>
+
+                    <p id="stage-question" class="reflection">
+                        Who decides which categories are used?
+                    </p>
+
+                </div>
+
+                <p class="disclaimer">
+                    Simplified conceptual model. Actual AI
+                    development is iterative and varies by system.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- WORKER SIMULATOR -->
+
+        <section class="section" id="labor">
+
+            <p class="eyebrow">03 / THE HUMAN EXPERIENCE</p>
+
+            <h2>Become the worker.</h2>
+
+            <p class="section-intro">
+                Experience three simplified tasks involving
+                classification, evaluation, and human judgment.
+                Consider what a productivity dashboard might
+                fail to capture.
+            </p>
+
+            <div class="labor-layout">
+
+                <div class="panel task-panel">
+
+                    <div class="panel-header">
+                        <span>HUMAN ANNOTATION TERMINAL</span>
+                        <span id="task-counter">01 / 03</span>
+                    </div>
+
+                    <div class="task-progress">
+                        <div id="task-progress-bar"></div>
+                    </div>
+
+                    <p class="eyebrow" id="task-type">
+                        SENTIMENT CLASSIFICATION
+                    </p>
+
+                    <h3 id="task-title">
+                        Classify this message.
+                    </h3>
+
+                    <div class="task-content" id="task-content">
+                        The delivery was late, but the support
+                        team was helpful.
+                    </div>
+
+                    <div id="task-options"
+                         class="task-options">
+                    </div>
+
+                    <div id="task-feedback"
+                         class="feedback"
+                         aria-live="polite"
+                         hidden>
+                    </div>
+
+                    <button id="next-task"
+                            class="primary-button full-width"
+                            disabled>
+                        Next task →
+                    </button>
+
+                </div>
+
+                <aside class="panel dashboard">
+
+                    <p class="technical-label">
+                        PRODUCTIVITY DASHBOARD
+                    </p>
+
+                    <div class="dashboard-stat">
+                        <span>Tasks completed</span>
+                        <strong id="completed-count">0</strong>
+                    </div>
+
+                    <div class="dashboard-stat">
+                        <span>Elapsed time</span>
+                        <strong id="elapsed-time">00:00</strong>
+                    </div>
+
+                    <div class="dashboard-stat">
+                        <span>Human context</span>
+                        <strong class="amber-text">Not measured</strong>
+                    </div>
+
+                    <div class="dashboard-stat">
+                        <span>Emotional effort</span>
+                        <strong class="amber-text">Not measured</strong>
+                    </div>
+
+                    <p class="disclaimer">
+                        Illustrative dashboard. Your activity
+                        stays in this browser and is not saved.
+                    </p>
+
+                    <button id="reset-tasks"
+                            class="secondary-button full-width">
+                        Reset simulation
+                    </button>
+
+                </aside>
+
+            </div>
+
+            <div class="quote-panel">
+
+                <p class="eyebrow">REFLECTION / 01</p>
+
+                <h3>
+                    What happens when the system measures
+                    your output but not your experience?
+                </h3>
+
+                <p>
+                    Task counts and completion times can provide
+                    useful information, but they do not necessarily
+                    capture uncertainty, emotional effort,
+                    working conditions, or the quality of judgment.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- LABOR ECONOMICS -->
+
+        <section class="section" id="economics">
+
+            <p class="eyebrow">04 / THE ECONOMICS</p>
+
+            <h2>The cost of invisible work.</h2>
+
+            <p class="section-intro">
+                Explore how unpaid work-related time can change
+                the effective compensation of a worker.
+                This calculator uses hypothetical scenarios,
+                not actual industry wage estimates.
+            </p>
+
+            <div class="panel calculator-layout">
+
+                <div class="calculator-controls">
+
+                    <div class="slider-group">
+
+                        <div class="slider-heading">
+                            <label for="wage">
+                                Hourly compensation
+                            </label>
+                            <output id="wage-value">$5.00</output>
+                        </div>
+
+                        <input id="wage" type="range"
+                               min="1" max="25"
+                               step="0.5" value="5">
+
+                    </div>
+
+                    <div class="slider-group">
+
+                        <div class="slider-heading">
+                            <label for="paid-hours">
+                                Paid working hours
+                            </label>
+                            <output id="paid-value">8 hours</output>
+                        </div>
+
+                        <input id="paid-hours" type="range"
+                               min="1" max="12"
+                               step="1" value="8">
+
+                    </div>
+
+                    <div class="slider-group">
+
+                        <div class="slider-heading">
+                            <label for="unpaid-hours">
+                                Unpaid work-related hours
+                            </label>
+                            <output id="unpaid-value">2 hours</output>
+                        </div>
+
+                        <input id="unpaid-hours" type="range"
+                               min="0" max="4"
+                               step="0.5" value="2">
+
+                    </div>
+
+                    <p class="disclaimer">
+                        Hypothetical USD values.
+                        Unpaid time may include waiting for tasks
+                        or completing unpaid preparation.
+                    </p>
+
+                </div>
+
+                <div class="calculator-results"
+                     aria-live="polite">
+
+                    <div class="result">
+                        <span>DAILY EARNINGS</span>
+                        <strong id="daily-earnings">$40.00</strong>
+                    </div>
+
+                    <div class="result">
+                        <span>EFFECTIVE HOURLY EARNINGS</span>
+                        <strong id="effective-wage"
+                                class="amber-text">
+                            $4.00
+                        </strong>
+                    </div>
+
+                    <div class="time-bar">
+                        <div id="paid-bar"></div>
+                        <div id="unpaid-bar"></div>
+                    </div>
+
+                    <div class="bar-legend">
+                        <span>● Paid time</span>
+                        <span class="amber-text">● Unpaid time</span>
+                    </div>
+
+                    <p id="wage-impact"></p>
+
+                </div>
+
+            </div>
+
+            <details class="methodology">
+
+                <summary>How is this calculated?</summary>
+
+                <p>
+                    Daily earnings = hourly compensation × paid hours.
+                </p>
+
+                <p>
+                    Effective hourly earnings = daily earnings ÷
+                    total paid and unpaid work-related hours.
+                </p>
+
+                <p>
+                    This model excludes taxes, living costs,
+                    benefits, exchange rates, and differences
+                    between employment arrangements.
+                </p>
+
+            </details>
+
+        </section>
+
+        <!-- RESEARCH AND EVIDENCE -->
+
+        <section class="section" id="research">
+
+            <p class="eyebrow">05 / THE EVIDENCE</p>
+
+            <h2>Beyond the interface.</h2>
+
+            <p class="section-intro">
+                AI labor is not only a technological issue.
+                It also raises questions about compensation,
+                psychological well-being, and institutional power.
+            </p>
+
+            <div class="research-grid">
+
+                <article class="glass-card">
+
+                    <span class="technical-label">
+                        CASE STUDY / KENYA / 2023
+                    </span>
+
+                    <h3>The workers behind AI safety</h3>
+
+                    <strong class="research-number">
+                        $1.32–$2
+                    </strong>
+
+                    <p class="research-unit">
+                        Reported approximate hourly take-home pay
+                    </p>
+
+                    <p>
+                        A 2023 TIME investigation reported that
+                        Kenyan workers employed through Sama
+                        labeled disturbing material as part of
+                        work supporting OpenAI's safety efforts.
+                    </p>
+
+                    <p>
+                        The investigation raises questions about
+                        who bears the costs of making AI products
+                        safer for their users.
+                    </p>
+
+                    <p class="disclaimer">
+                        A specific reported employment arrangement,
+                        not a global average or current industry wage.
+                    </p>
+
+                    <a class="source-link"
+                       href="https://time.com/6247678/openai-chatgpt-kenya-workers/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Read the original investigation ↗
+                    </a>
+
+                </article>
+
+                <article class="glass-card">
+
+                    <span class="technical-label">
+                        COURSE READING / OCTOBER 22
+                    </span>
+
+                    <h3>The automation narrative</h3>
+
+                    <p>
+                        Astra Taylor's concept of fauxtomation
+                        challenges the idea that technological
+                        automation necessarily eliminates labor.
+                        Instead, labor can become less visible
+                        or be reorganized.
+                    </p>
+
+                    <p>
+                        The polished chatbot at the beginning
+                        of this website illustrates how an interface
+                        can hide the human processes supporting it.
+                    </p>
+
+                    <a class="source-link"
+                       href="https://logicmag.io/failure/the-automation-charade/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        The Automation Charade ↗
+                    </a>
+
+                </article>
+
+                <article class="glass-card">
+
+                    <span class="technical-label">
+                        COURSE READING / OCTOBER 20
+                    </span>
+
+                    <h3>When workers become data</h3>
+
+                    <p>
+                        Ifeoma Ajunwa examines the quantification
+                        of workers, including the use of wearable
+                        technologies to monitor employees.
+                    </p>
+
+                    <p>
+                        This framework helps us question the
+                        productivity dashboard in the worker
+                        simulation and the experiences it excludes.
+                    </p>
+
+                    <p class="disclaimer">
+                        Applying Ajunwa's framework to AI annotation
+                        is an analytical extension of the assigned
+                        reading, not a claim that the chapter
+                        documents this specific industry.
+                    </p>
+
+                </article>
+
+                <article class="glass-card">
+
+                    <span class="technical-label">
+                        COURSE READING / NOVEMBER 17
+                    </span>
+
+                    <h3>Questioning AI hype</h3>
+
+                    <p>
+                        Emily M. Bender and Alex Hanna challenge
+                        the marketing narratives surrounding AI
+                        and the tendency to treat very different
+                        technologies as a single form of intelligence.
+                    </p>
+
+                    <p>
+                        Their critique encourages visitors to
+                        question what is being promised when a
+                        technological system appears to act
+                        independently.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="quote-panel">
+
+                <p class="eyebrow">EVIDENCE LIMITATIONS</p>
+
+                <h3>One case is not the entire industry.</h3>
+
+                <p>
+                    The reported Kenyan case provides a specific
+                    example of AI-related labor conditions.
+                    It does not establish that every AI worker
+                    experiences the same compensation, psychological
+                    risks, or employment arrangements.
+                    Workers' experiences differ across companies,
+                    countries, contracts, and tasks.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- COURSE CONCEPTS -->
+
+        <section class="section" id="concepts">
+
+            <p class="eyebrow">06 / DATA IN SOCIETY</p>
+
+            <h2>Understanding the machine.</h2>
+
+            <div class="card-grid">
+
+                <article class="glass-card concept-card">
+
+                    <span class="card-number">01</span>
+
+                    <h3>Fauxtomation</h3>
+
+                    <p class="author">
+                        Astra Taylor — The Automation Charade
+                    </p>
+
+                    <p>
+                        Fauxtomation describes how systems
+                        presented as automated can conceal
+                        the human labor that supports them.
+                    </p>
+
+                    <div class="application">
+                        <span>APPLICATION TO THE ARTIFACT</span>
+                        <p>
+                            The chatbot initially presents a
+                            machine-centered experience.
+                            Revealing the workforce changes
+                            how the visitor understands the system.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="glass-card concept-card">
+
+                    <span class="card-number">02</span>
+
+                    <h3>The Quantified Worker</h3>
+
+                    <p class="author">
+                        Ifeoma Ajunwa — Chapter 9
+                    </p>
+
+                    <p>
+                        Worker quantification involves turning
+                        aspects of employees' activities and
+                        behavior into measurable data that
+                        employers can use to monitor and manage them.
+                    </p>
+
+                    <div class="application">
+                        <span>APPLICATION TO THE ARTIFACT</span>
+                        <p>
+                            The worker simulator records task
+                            completion and elapsed time while
+                            leaving emotional effort and human
+                            context unmeasured.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="glass-card concept-card">
+
+                    <span class="card-number">03</span>
+
+                    <h3>Power of Classification</h3>
+
+                    <p class="author">
+                        D'Ignazio & Klein — Data Feminism, Ch. 4
+                    </p>
+
+                    <p>
+                        Classification systems reflect decisions
+                        about which distinctions matter.
+                        Categories are not automatically neutral
+                        or equally appropriate for everyone.
+                    </p>
+
+                    <div class="application">
+                        <span>APPLICATION TO THE ARTIFACT</span>
+                        <p>
+                            The sentiment annotation task
+                            demonstrates how simplified categories
+                            can overlook ambiguity and context.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="glass-card concept-card">
+
+                    <span class="card-number">04</span>
+
+                    <h3>The God Trick</h3>
+
+                    <p class="author">
+                        Donna Haraway, discussed in Data Feminism
+                    </p>
+
+                    <p>
+                        The god trick refers to the illusion
+                        of seeing everything from a supposedly
+                        neutral position without acknowledging
+                        one's own perspective or limitations.
+                    </p>
+
+                    <div class="application">
+                        <span>APPLICATION TO THE ARTIFACT</span>
+                        <p>
+                            This website distinguishes conceptual
+                            illustrations, hypothetical scenarios,
+                            and documented evidence rather than
+                            presenting one experience as universal.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ETHICAL REFLECTION -->
+
+        <section class="section" id="about">
+
+            <p class="eyebrow">07 / RESPONSIBILITY</p>
+
+            <h2>Technology is never just technology.</h2>
+
+            <div class="card-grid">
+
+                <article class="glass-card">
+
+                    <h3>Positionality</h3>
+
+                    <p>
+                        As an Applied Data Analytics student,
+                        I approach AI through an interest in
+                        technology, data, and its applications.
+                        This perspective does not give me
+                        firsthand knowledge of outsourced
+                        AI workers' experiences.
+                    </p>
+
+                </article>
+
+                <article class="glass-card">
+
+                    <h3>Representation</h3>
+
+                    <p>
+                        This project focuses on often-overlooked
+                        workers rather than exclusively centering
+                        technology companies and their products.
+                        However, it does not contain original
+                        interviews with AI workers.
+                    </p>
+
+                </article>
+
+                <article class="glass-card">
+
+                    <h3>Ethical Limitations</h3>
+
+                    <p>
+                        The worker simulation cannot reproduce
+                        the financial pressures, psychological
+                        harms, or employment conditions of
+                        actual workers. Its purpose is to
+                        encourage reflection, not to claim
+                        an equivalent lived experience.
+                    </p>
+
+                </article>
+
+                <article class="glass-card">
+
+                    <h3>Privacy & Accessibility</h3>
+
+                    <p>
+                        The website does not request personal
+                        information or store user responses.
+                        Simulations use fictional examples,
+                        with keyboard controls, readable text,
+                        and reduced-motion support.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="quote-panel">
+
+                <p class="eyebrow">INTENDED AUDIENCE</p>
+
+                <h3>
+                    The next generation of technology professionals.
+                </h3>
+
+                <p>
+                    This artifact is designed for university
+                    students, AI users, and future technology
+                    professionals. It could be used in an
+                    introductory data ethics course or a
+                    university AI literacy workshop.
+                </p>
+
+                <p>
+                    Its goal is to encourage people to consider
+                    worker well-being, fair compensation,
+                    transparency, and accountability when
+                    evaluating artificial intelligence.
+                </p>
+
+            </div>
+
+            <div class="panel reflection-panel">
+
+                <p class="eyebrow">YOUR TURN</p>
+
+                <h3>
+                    What should responsible AI prioritize?
+                </h3>
+
+                <div class="reflection-options">
+
+                    <button data-reflection="pay">
+                        Fair compensation
+                    </button>
+
+                    <button data-reflection="safety">
+                        Worker safety
+                    </button>
+
+                    <button data-reflection="transparency">
+                        Transparency
+                    </button>
+
+                    <button data-reflection="voice">
+                        Worker participation
+                    </button>
+
+                </div>
+
+                <p id="reflection-result"
+                   aria-live="polite">
+                    Select an issue to explore its significance.
+                </p>
+
+                <p class="disclaimer">
+                    Individual reflection only.
+                    No responses are collected.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SOURCES -->
+
+        <section class="section" id="sources">
+
+            <p class="eyebrow">08 / DOCUMENTATION</p>
+
+            <h2>Sources & methodology.</h2>
+
+            <div class="panel references">
+
+                <h3>Course readings</h3>
+
+                <p>
+                    Taylor, A. (2018).
+                    The Automation Charade. Logic.
+                    <a href="https://logicmag.io/failure/the-automation-charade/">
+                        Read article ↗
+                    </a>
+                </p>
+
+                <p>
+                    Ajunwa, I. (2023).
+                    The Quantified Worker: Law and Technology
+                    in the Modern Workplace.
+                    Cambridge University Press.
+                    Chapter 9: Wearable Tech:
+                    The Quantified Self at Work.
+                </p>
+
+                <p>
+                    D'Ignazio, C., & Klein, L. F. (2020).
+                    Data Feminism. MIT Press.
+                    Chapters 3 and 4.
+                    <a href="https://data-feminism.mitpress.mit.edu/">
+                        Read book ↗
+                    </a>
+                </p>
+
+                <p>
+                    Bender, E. M., & Hanna, A. (2025).
+                    The AI Con: How to Fight Big Tech's Hype
+                    and Create the Future We Want.
+                    Harper. Chapters 1 and 2.
+                </p>
+
+                <h3>External evidence</h3>
+
+                <p>
+                    Perrigo, B. (2023, January 18).
+                    Exclusive: OpenAI Used Kenyan Workers
+                    on Less Than $2 Per Hour to Make
+                    ChatGPT Less Toxic. TIME.
+                    <a href="https://time.com/6247678/openai-chatgpt-kenya-workers/">
+                        Read investigation ↗
+                    </a>
+                </p>
+
+                <h3>Data processing</h3>
+
+                <p>
+                    The website combines course concepts,
+                    a reported case study, fictional annotation
+                    exercises, conceptual network visualizations,
+                    and a hypothetical compensation model.
+                    These forms of evidence are identified
+                    separately to avoid misleading comparisons.
+                </p>
+
+                <h3>AI-use disclosure</h3>
+
+                <p>
+                    ChatGPT assisted only with brainstorming,
+                    code debugging, and preliminary trial checks.
+                    The final interpretation, evidence selection,
+                    source verification, and creative decisions
+                    were made by Gianluca Zurlo.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CLOSING STATEMENT -->
+
+        <section class="closing">
+
+            <p class="eyebrow">END OF EXPERIENCE / BEGIN REFLECTION</p>
+
+            <h2>
+                Behind every system<br>
+                is a <span class="gradient-text">human story.</span>
+            </h2>
+
+            <p>
+                What would change if the people behind
+                artificial intelligence were no longer invisible?
+            </p>
+
+            <a href="#home" class="primary-button">
+                Return to the beginning ↑
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <div class="logo">HUMAN<span>/</span>MACHINE.</div>
+
+        <p>
+            Gianluca Zurlo · Syracuse University · IST 343
+        </p>
+
+        <p>Fall 2026 / Individual Final Project</p>
+
+        <a href="#sources">Sources & Methodology</a>
+
+    </footer>
+
+</body>
+</html>
